@@ -1,0 +1,843 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Marvel Archive</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Concepto: expediente clasificado de SHIELD. Fondo negro acero, rojo de alerta, sellos de clasificación en mono, titulares condensados. */
+:root{
+  --bg:#07080b;--bg2:#0c0e13;--panel:#12151b;--panel2:#181c24;--line:#262b35;--line2:#343b48;
+  --text:#e9ecf1;--mute:#9aa3b2;--dim:#6b7484;--red:#e62429;--red2:#ff5a5f;--doom:#38e08c;--gold:#f2b84b;--blue:#4aa8ff;--steel:#c4cad4;--orange:#ff8a1f;
+  --f-d:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--f-b:"Barlow","Helvetica Neue",Arial,sans-serif;--f-m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--f-b);padding-left:var(--gut);padding-right:var(--gutr);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--f-d);font-weight:700;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.01em;text-transform:uppercase}
+p{margin:0 0 .8em}
+.mono{font-family:var(--f-m)}
+.wrap{max-width:1240px;margin:0 auto}
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,8,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 calc(-1*var(--gutr)) 0 calc(-1*var(--gut));padding:0 var(--gutr) 0 var(--gut)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:58px;max-width:1240px;margin:0 auto}
+.logo{font:800 24px/1 var(--f-d);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.logo b{background:var(--red);color:#fff;padding:3px 8px 2px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.logo span{color:var(--steel)}
+.nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:600 15px var(--f-d);text-transform:uppercase;letter-spacing:.07em;padding:8px 10px;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.on{color:#fff;border-color:var(--red)}
+.nav a.hot{color:var(--doom)}
+.sbox{position:relative}
+.sbox input{width:200px;max-width:34vw;background:var(--panel);border:1px solid var(--line2);color:var(--text);padding:8px 10px;font:400 14px var(--f-b);border-radius:2px}
+.sbox input::placeholder{color:var(--dim)}
+.drop{position:absolute;right:0;top:calc(100% + 6px);width:min(380px,92vw);background:var(--panel);border:1px solid var(--line2);box-shadow:0 20px 50px #000c;max-height:70vh;overflow:auto}
+.drop a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.drop a:hover,.drop a.sel{background:var(--panel2)}
+.drop small{color:var(--dim);display:block;font-size:12px}
+.ibtn{background:none;border:1px solid var(--line2);width:36px;height:36px;display:grid;place-items:center;color:var(--steel);border-radius:2px}
+.ibtn:hover{border-color:var(--red);color:#fff}
+.ibtn svg{width:18px;height:18px}
+.set{position:absolute;right:0;top:58px;width:min(300px,92vw);background:var(--panel);border:1px solid var(--line2);padding:14px;z-index:55;box-shadow:0 20px 50px #000c}
+.set label{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.set small{color:var(--dim);display:block;margin-top:8px;font-size:12px;line-height:1.4}
+.tg{appearance:none;width:38px;height:20px;background:var(--line2);border-radius:20px;position:relative;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.tg:checked{background:var(--red)}.tg:checked::after{left:20px}
+/* view */
+#view{padding-block:28px 60px;min-height:70vh;position:relative;max-width:1240px;margin:0 auto}
+.enter>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.enter>*:nth-child(2){animation-delay:.06s}.enter>*:nth-child(3){animation-delay:.12s}.enter>*:nth-child(4){animation-delay:.18s}.enter>*:nth-child(5){animation-delay:.24s}.enter>*:nth-child(n+6){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.stamp{display:inline-block;font:500 11px var(--f-m);letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor}
+.t-c{color:var(--doom)}.t-t{color:var(--gold)}.t-s{color:var(--red2)}.t-m{color:var(--blue)}.t-x{color:var(--steel)}
+.eyebrow{font:500 12px var(--f-m);letter-spacing:.18em;text-transform:uppercase;color:var(--red2);margin-bottom:10px}
+.h1{font-size:clamp(44px,8vw,92px)}
+.h2{font-size:clamp(30px,4.6vw,48px);margin-bottom:6px}
+.h3{font-size:24px;margin-bottom:8px}
+.lead{color:var(--mute);max-width:70ch;font-size:17px}
+.sec{margin-top:56px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}
+.link{color:var(--red2);font:600 14px var(--f-d);letter-spacing:.1em;text-transform:uppercase}
+.link:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;padding:12px 22px;font:700 17px var(--f-d);letter-spacing:.1em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);position:relative;overflow:hidden;transition:transform .2s,filter .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff6 50%,transparent 70%);transform:translateX(-120%)}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.btn:hover::after{transform:translateX(120%);transition:transform .6s}
+.btn.g{background:transparent;border:1px solid var(--line2);clip-path:none;color:var(--text)}
+.btn.doom{background:var(--doom);color:#04150c}
+/* hero */
+.hero{position:relative;padding:44px 0 36px;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.7}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:120%;background:radial-gradient(closest-side,#38e08c26,transparent 70%);z-index:-1}
+.hero .sub{font:500 13px var(--f-m);letter-spacing:.3em;color:var(--steel);text-transform:uppercase}
+.hero .title{font-size:clamp(54px,12vw,150px);letter-spacing:.02em;margin:10px 0 0;line-height:.9}
+.hero .title em{font-style:normal;color:var(--red)}
+.dd{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.dd-main{border:1px solid var(--line2);background:linear-gradient(160deg,#0b1a13,#0a0c10 60%);padding:26px;position:relative;box-shadow:0 0 60px #38e08c14 inset}
+.dd-main h2{font-size:clamp(40px,7vw,78px);color:var(--doom);text-shadow:0 0 30px #38e08c55}
+.cd{display:flex;gap:10px;margin:18px 0}
+.cd div{background:#05080aaa;border:1px solid var(--line2);padding:8px 12px;min-width:68px;text-align:center}
+.cd b{display:block;font:700 34px var(--f-d);font-variant-numeric:tabular-nums;line-height:1}
+.cd small{font:500 10px var(--f-m);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:0;border:1px solid var(--line)}
+.news li{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:86px 1fr;gap:12px;background:var(--panel)}
+.news li:last-child{border:0}
+.news time{font:500 12px var(--f-m);color:var(--red2);padding-top:3px}
+.news p{margin:0;font-size:15px}
+/* grids */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.grid.w{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{display:block;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card:hover{border-color:var(--red);box-shadow:0 14px 40px #000a,0 0 24px #e6242922}
+.card .im{aspect-ratio:3/4;overflow:hidden;background:#000}
+.card .im svg{display:block;width:100%;height:100%;transition:transform .5s}
+.card:hover .im svg{transform:scale(1.07)}
+.card .bd{padding:10px 12px 12px}
+.card h3{font-size:21px;margin:0}
+.card .m{font:500 11px var(--f-m);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.seen-dot{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#000c;border:1px solid var(--line2);display:none;place-items:center;color:var(--doom);font-size:14px}
+.card.seen .seen-dot,.row.seen .seen-dot{display:grid}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:130px;padding:16px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;transition:.25s}
+.tile:hover{border-color:var(--red);background:var(--panel2)}
+.tile h3{font-size:26px}.tile p{color:var(--mute);font-size:14px;margin:6px 0 0}
+.tile .n{font:500 11px var(--f-m);color:var(--red2);letter-spacing:.14em}
+.tile::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border:1px solid var(--line2);transform:rotate(45deg)}
+.tile.d{border-color:#38e08c55;background:linear-gradient(150deg,#0c1f16,var(--panel))}.tile.d .n{color:var(--doom)}
+/* filters */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 22px;padding:12px;background:var(--panel);border:1px solid var(--line)}
+.bar input[type=search],.bar select{background:var(--bg2);border:1px solid var(--line2);color:var(--text);padding:8px 10px;font:400 14px var(--f-b);border-radius:2px;min-width:0}
+.bar input[type=search]{flex:1 1 200px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--bg2);border:1px solid var(--line2);color:var(--mute);padding:5px 12px;font:600 14px var(--f-d);letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
+.chip:hover{color:#fff;border-color:var(--steel)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.count{font:500 12px var(--f-m);color:var(--dim)}
+/* sheet */
+.sheet{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:34px;align-items:start}
+.sheet .art{position:sticky;top:78px;border:1px solid var(--line2);background:#000}
+.sheet .art svg{display:block;width:100%}
+.note{font:400 11px var(--f-m);color:var(--dim);margin-top:6px}
+.fields{display:grid;gap:0;border-top:1px solid var(--line)}
+.fld{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fld dt{font:500 11px var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--red2);padding-top:4px}
+.fld dd{margin:0;min-width:0}
+.fld a{color:var(--steel);border-bottom:1px solid var(--line2)}.fld a:hover{color:#fff;border-color:var(--red)}
+.bars{display:grid;gap:7px}
+.brow{display:grid;grid-template-columns:96px 1fr 30px;gap:10px;align-items:center;font-size:13px}
+.brow i{display:block;height:6px;background:var(--line);position:relative}
+.brow i b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--red),var(--red2));width:var(--w)}
+.brow span:last-child{font-family:var(--f-m);color:var(--mute);text-align:right}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:500 12px var(--f-m);padding:3px 8px;background:var(--panel2);border:1px solid var(--line2);color:var(--steel)}
+a.tag:hover{border-color:var(--red);color:#fff}
+.crumb{font:500 12px var(--f-m);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:16px}
+.crumb a:hover{color:#fff}
+.box{background:var(--panel);border:1px solid var(--line);padding:18px}
+.box.doom{border-color:#38e08c44;background:linear-gradient(160deg,#0c1f16,var(--panel))}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+table.t th{background:var(--panel2);font:500 11px var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--red2)}
+.scroll{overflow-x:auto;max-width:100%}
+/* rows (lists) */
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px;position:relative}
+.row.seen{border-color:#38e08c55}
+.row h4{font-size:20px;margin:0}
+.row p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.ck{appearance:none;width:26px;height:26px;border:2px solid var(--line2);background:var(--bg2);display:grid;place-content:center;cursor:pointer;border-radius:2px}
+.ck:checked{background:var(--doom);border-color:var(--doom)}
+.ck:checked::after{content:"✓";color:#04150c;font-weight:800}
+.prog{height:10px;background:var(--line);position:relative;overflow:hidden}
+.prog b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--red),var(--doom));width:var(--w);transition:width .5s}
+/* timeline */
+.tl{position:relative;padding-left:26px;border-left:2px solid var(--line2);margin-left:8px}
+.tl-era{font:700 28px var(--f-d);text-transform:uppercase;margin:34px 0 14px -26px;display:flex;gap:10px;align-items:center}
+.tl-era::before{content:"";width:14px;height:14px;background:var(--red);transform:rotate(45deg);margin-left:-8px;flex:none}
+.tl-it{position:relative;margin:0 0 10px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);transition:.2s}
+a.tl-it:hover{border-color:var(--red);transform:translateX(4px)}
+.tl-it::before{content:"";position:absolute;left:-33px;top:22px;width:10px;height:10px;background:var(--bg);border:2px solid var(--steel);border-radius:50%}
+.tl-it.ev::before{background:var(--gold);border-color:var(--gold)}
+.tl-it.ev{border-style:dashed}
+.tl-it time{font:500 12px var(--f-m);color:var(--red2);padding-top:3px}
+.tl-it h4{font-size:20px;margin:0}.tl-it p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.saga{font:500 10px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+/* compare */
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:260px;overflow:auto;padding:4px}
+.pk{display:flex;gap:8px;align-items:center;padding:6px 8px;background:var(--bg2);border:1px solid var(--line2);font-size:13px;text-align:left}
+.pk.on{border-color:var(--red);background:#2a0e10}
+.pk i{width:12px;height:12px;border-radius:50%;flex:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cbar{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;margin-bottom:12px}
+.cbar>span{font:600 14px var(--f-d);letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.cbar div{display:grid;gap:3px}
+.cbar i{display:block;height:8px;background:var(--line);position:relative}
+.cbar i b{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c)}
+/* multiverse */
+.svgbox{border:1px solid var(--line);background:var(--bg2);padding:10px;overflow-x:auto}
+.svgbox svg{display:block;width:100%;min-width:520px;height:auto}
+.svgbox text{fill:var(--steel);font:500 12px var(--f-m)}
+.cn{scroll-margin-top:130px}
+/* misc */
+.up{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:44px;height:44px;background:var(--red);border:0;display:none;place-items:center;z-index:40;clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px));font-size:20px}
+.up.show{display:grid}
+.ftr{border-top:1px solid var(--line);margin:0 calc(-1*var(--gutr)) 0 calc(-1*var(--gut));padding:28px var(--gutr) calc(28px + env(safe-area-inset-bottom,0px)) var(--gut);color:var(--dim);font-size:13px}
+.ftr>div{max-width:1240px;margin:0 auto}
+.ftr a{color:var(--mute);border-bottom:1px solid var(--line2)}
+.spoil{background:#2a0e10;color:#ffb3b5;font:500 12px var(--f-m);letter-spacing:.06em;padding:7px var(--gutr) 7px var(--gut);margin:0 calc(-1*var(--gutr)) 0 calc(-1*var(--gut));text-align:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .5s;cursor:pointer}
+#boot.out{opacity:0;pointer-events:none}
+#boot .in{text-align:center;padding:0 24px}
+#boot .logo{font-size:clamp(34px,8vw,64px);justify-content:center}
+#boot .ld{width:min(320px,70vw);height:3px;background:var(--line);margin:22px auto 10px;overflow:hidden}
+#boot .ld i{display:block;height:100%;width:0;background:var(--red);animation:ld 1.1s ease-out forwards}
+@keyframes ld{to{width:100%}}
+.pulse{animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 28px #38e08c55}}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line2)}
+@media (max-width:860px){
+  .dd,.sheet{grid-template-columns:minmax(0,1fr)}
+  .sheet .art{position:static;max-width:300px}
+  .fld{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hdr-in{flex-wrap:wrap;height:auto;padding:8px 0;gap:8px}
+  .nav{order:3;flex-basis:100%}
+  .sbox{margin-left:auto;position:static}.sbox input{width:140px;max-width:46vw}
+  .drop{left:var(--gut);right:var(--gutr);width:auto;top:100%}
+  .tl-it{grid-template-columns:minmax(0,1fr)}
+  .cbar{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+body.calm .enter>*{animation:none}
+body.calm *{scroll-behavior:auto!important}
+</style>
+<div id="boot"><div class="in"><div class="logo"><b>MARVEL</b><span>ARCHIVE</span></div><div class="ld"><i></i></div><div class="mono" style="font-size:12px;letter-spacing:.2em;color:var(--dim)">ACCEDIENDO AL ARCHIVO · NIVEL 7</div></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="spoil">⚠ ARCHIVO CON SPOILERS DEL MCU · DATOS A 26 NOV 2026 · LO NO OFICIAL VA ETIQUETADO</div>
+<header class="hdr"><div class="hdr-in">
+ <a class="logo" href="#home" aria-label="Marvel Archive, inicio"><b>MARVEL</b><span>ARCHIVE</span></a>
+ <nav class="nav" id="nav" aria-label="Principal"></nav>
+ <div class="sbox"><input id="q" type="search" placeholder="Buscar… ( / )" autocomplete="off" aria-label="Buscar en todo el archivo"><div class="drop" id="drop" hidden></div></div>
+ <button class="ibtn" id="setb" aria-label="Configuración" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+ <div class="set" id="set" hidden>
+  <label>Efectos de sonido <input class="tg" type="checkbox" id="snd"></label>
+  <label>Reducir transiciones y partículas <input class="tg" type="checkbox" id="calm"></label>
+  <label>Borrar progreso de visionado <button class="chip" id="clr" type="button">Borrar</button></label>
+  <small>Los sonidos están desactivados por defecto. Las transiciones respetan la opción de reducir movimiento del dispositivo.</small>
+ </div>
+</div></header>
+<main id="view" tabindex="-1"></main>
+<button class="up" id="up" aria-label="Volver arriba">↑</button>
+<footer class="ftr"><div>
+ <p><b style="color:var(--steel)">MARVEL ARCHIVE</b> es un proyecto de fans, sin vinculación con Marvel ni Disney. Marvel y los nombres de sus personajes son marcas de sus propietarios. Las ilustraciones son composiciones tipográficas originales de este archivo, no imágenes oficiales.</p>
+ <p>Estado del archivo: 26 nov 2026 · <a href="#fuentes">Fuentes y criterios</a> · Puntuaciones del comparador = valoración editorial, nunca datos de Marvel.</p>
+</div></footer>
+<script>
+"use strict";
+/* ===== PRODUCCIONES =====  u: M=MCU, S=Sony/Spider-Man, F=Fox X-Men/Fantastic Four, O=otro. ty: f=película, s=serie. sg: I=Saga del Infinito, X=Saga del Multiverso, N=no MCU */
+const SAGA={I:"Saga del Infinito",X:"Saga del Multiverso",N:"Otros universos"};
+const TIERS={1:"Imprescindible",2:"Muy recomendable",3:"Complementaria"};
+const P=[
+{id:"ironman",t:"Iron Man",dt:"2008-05-02",ty:"f",ph:1,sg:"I",u:"M",cr:2010,cl:"2010",vl:"Obadiah Stane",sy:"Tony Stark, magnate armamentístico, es secuestrado en Afganistán por los Diez Anillos, construye su primera armadura para escapar y decide cerrar la división de armas de Stark Industries. Su socio Obadiah Stane intenta quedarse con la tecnología.",ch:["tony","fury"],ev:"Nace Iron Man. Tony revela su identidad pública («Soy Iron Man»).",pc:"Nick Fury aparece y habla de la «Iniciativa Vengadores».",cn:"Arranca el universo compartido.",cq:"Origen de S.H.I.E.L.D. como agencia central y de la Iniciativa Vengadores.",dm:"Origen de Tony Stark, cuya tecnología y legado atraviesan toda la saga.",tier:2,why:"Punto de partida de todo el MCU y del personaje que cierra la Saga del Infinito."},
+{id:"hulk",t:"El Increíble Hulk",dt:"2008-06-13",ty:"f",ph:1,sg:"I",u:"M",cr:2011.1,cl:"2011",vl:"Emil Blonsky / Abominación",sy:"Bruce Banner huye del ejército mientras busca una cura al gamma que lo transforma en Hulk.",ch:["hulk"],ev:"Aparecen Thaddeus Ross y Samuel Sterns.",pc:"Tony Stark visita a Ross: se está formando un equipo.",cn:"Sterns reaparece en Capitán América: Brave New World como El Líder.",cq:"Introduce la línea Ross/Sterns, retomada en 2025.",dm:"Antecedente de Hulk y de Ross, hoy Hulk Rojo.",tier:3,why:"Complementaria; útil para entender a Ross y a Sterns."},
+{id:"ironman2",t:"Iron Man 2",dt:"2010-05-07",ty:"f",ph:1,sg:"I",u:"M",cr:2011,cl:"2011",vl:"Ivan Vanko / Whiplash",sy:"Con su identidad pública, Tony lidia con el gobierno, con una enfermedad causada por su reactor y con un rival ruso. Aparecen Black Widow y Rhodey como War Machine.",ch:["tony","natasha","fury"],ev:"Tony descubre un nuevo elemento a partir del diseño de su padre.",pc:"Coulson encuentra un martillo en Nuevo México.",cn:"Enlaza con Thor.",cq:"Introduce a Natasha Romanoff.",dm:"Menor.",tier:3,why:"Presenta a Black Widow y desarrolla la mitología S.H.I.E.L.D."},
+{id:"thor",t:"Thor",dt:"2011-05-06",ty:"f",ph:1,sg:"I",u:"M",cr:2011.2,cl:"2011",vl:"Loki",sy:"Thor es desterrado a la Tierra por Odín por su arrogancia. Mientras recupera su humildad y su poder, su hermano Loki conspira en Asgard.",ch:["thor","loki"],ev:"Se establece Asgard, el Bifrost y la rivalidad Thor–Loki. Loki cae al vacío.",pc:"Selvig es contactado por Nick Fury; Loki aparece tras el Teseracto.",cn:"Hilo directo a Los Vengadores.",cq:"Funda la relación central Thor–Loki.",dm:"Thor y Loki son dos de los 27 actores confirmados de Doomsday.",tier:2,why:"Origen de los dos hermanos divinos que estarán en Doomsday."},
+{id:"cafa",t:"Capitán América: El primer vengador",dt:"2011-07-22",ty:"f",ph:1,sg:"I",u:"M",cr:1942,cl:"1942–1945",vl:"Johann Schmidt / Cráneo Rojo",sy:"Steve Rogers, un joven débil, recibe el suero del supersoldado y combate a HYDRA en la Segunda Guerra Mundial. Se sacrifica estrellando un avión en el Ártico.",ch:["steve","bucky","redskull"],ev:"Nacen Steve Rogers como Capitán América, HYDRA y el Teseracto como fuente de poder.",pc:"Steve despierta en el siglo XXI.",cn:"Fuente de las raíces de HYDRA y de la amistad Steve–Bucky.",cq:"Aporta el escudo de vibranium y el suero del supersoldado.",dm:"Steve Rogers regresa en Doomsday (Chris Evans, confirmado en tráiler).",tier:2,why:"Imprescindible para entender el peso emocional del regreso de Steve."},
+{id:"avengers",t:"Los Vengadores",dt:"2012-05-04",ty:"f",ph:1,sg:"I",u:"M",cr:2012,cl:"2012",vl:"Loki / Chitauri",sy:"Loki llega a la Tierra con el cetro y un ejército Chitauri. Nick Fury reúne a Iron Man, Hulk, Thor, Capitán América, Viuda Negra y Ojo de Halcón.",ch:["tony","steve","thor","hulk","natasha","clint","loki","fury"],ev:"Batalla de Nueva York. Primera alineación de los Vengadores.",pc:"Primera aparición de Thanos.",cn:"Introduce a Thanos y al origen de las Gemas.",cq:"Mundo consciente de lo extraterrestre; nacen las amenazas cósmicas.",dm:"Primer gran crossover; Doomsday es el siguiente gran Vengadores de Joe y Anthony Russo.",tier:1,why:"El modelo de crossover que Doomsday busca superar."},
+{id:"ironman3",t:"Iron Man 3",dt:"2013-05-03",ty:"f",ph:2,sg:"I",u:"M",cr:2013,cl:"2013",vl:"Aldrich Killian / Mandarín (impostor)",sy:"Tony sufre estrés postraumático tras Nueva York. El Mandarín resulta ser un impostor con Extremis.",ch:["tony"],ev:"Tony destruye sus armaduras.",pc:"Banner y Tony charlan.",cn:"Se retoma al Mandarín auténtico en Shang-Chi.",cq:"Arco de Tony.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"thor2",t:"Thor: El mundo oscuro",dt:"2013-11-08",ty:"f",ph:2,sg:"I",u:"M",cr:2013.5,cl:"2013",vl:"Malekith",sy:"Thor y Loki se unen contra los Elfos Oscuros, que buscan el Éter.",ch:["thor","loki"],ev:"El Éter (Gema de la Realidad) queda en manos del Coleccionista.",pc:"El Coleccionista guarda el Éter.",cn:"Presenta la Gema de la Realidad.",cq:"Loki finge su muerte y asume el trono.",dm:"Menor.",tier:3,why:"Complementaria; introduce una Gema."},
+{id:"cawinter",t:"Capitán América: El soldado de invierno",dt:"2014-04-04",ty:"f",ph:2,sg:"I",u:"M",cr:2014,cl:"2014",vl:"Alexander Pierce / HYDRA",sy:"Steve descubre que HYDRA ha infiltrado S.H.I.E.L.D. y se enfrenta al Soldado de Invierno, Bucky, reprogramado.",ch:["steve","natasha","bucky","fury","sam"],ev:"Caída de S.H.I.E.L.D. Aparece Sam Wilson / Falcon.",pc:"Los gemelos Maximoff en una base de HYDRA.",cn:"Introduce a Bucky Barnes como amenaza y amigo.",cq:"S.H.I.E.L.D. desaparece como institución.",dm:"Define la relación Steve–Bucky–Sam.",tier:2,why:"Clave para el trío Steve, Bucky y Sam."},
+{id:"gotg",t:"Guardianes de la Galaxia",dt:"2014-08-01",ty:"f",ph:2,sg:"I",u:"M",cr:2014.1,cl:"2014",vl:"Ronan",sy:"Peter Quill y un grupo de marginados se enfrentan a Ronan por la Gema del Poder.",ch:[],ev:"Se presenta el cosmos del MCU.",pc:"Cameo de Howard el Pato.",cn:"Gema del Poder.",cq:"Guardianes como equipo cósmico.",dm:"Menor.",tier:3,why:"Presenta el cosmos y a Thanos más de cerca."},
+{id:"ultron",t:"Vengadores: La era de Ultrón",dt:"2015-05-01",ty:"f",ph:2,sg:"I",u:"M",cr:2015,cl:"2015",vl:"Ultrón",sy:"Tony crea a Ultrón para proteger la Tierra, y la IA decide extinguir a la humanidad. Nacen Visión y los gemelos Maximoff entran en los Vengadores.",ch:["tony","steve","thor","hulk","natasha","clint","wanda","vision"],ev:"Sokovia cae. Nace Visión con la Gema de la Mente.",pc:"Thanos se pone el Guantelete.",cn:"Wanda aprende a usar su poder.",cq:"Tensión Tony–Steve que desemboca en Civil War.",dm:"Origen de Visión y Wanda.",tier:2,why:"Origen de Visión y Wanda."},
+{id:"antman",t:"Ant-Man",dt:"2015-07-17",ty:"f",ph:2,sg:"I",u:"M",cr:2015.5,cl:"2015",vl:"Darren Cross / Yellowjacket",sy:"Scott Lang hereda el traje de Hank Pym para impedir que su tecnología caiga en manos equivocadas.",ch:["scott","hope"],ev:"Primer viaje al Reino Cuántico.",pc:"Hope recibe su traje de Avispa.",cn:"Reino Cuántico.",cq:"Abre la puerta al reino cuántico.",dm:"Scott Lang (Paul Rudd) está confirmado en Doomsday.",tier:3,why:"Origen de Ant-Man."},
+{id:"civilwar",t:"Capitán América: Civil War",dt:"2016-05-06",ty:"f",ph:3,sg:"I",u:"M",cr:2016,cl:"2016",vl:"Helmut Zemo",sy:"Los Acuerdos de Sokovia dividen a los Vengadores entre Steve y Tony.",ch:["steve","tony","bucky","natasha","sam","tchalla","peter","clint","wanda","vision","scott"],ev:"Los Vengadores se dividen. T'Challa y Peter Parker debutan.",pc:"T'Challa ofrece refugio a Bucky; Peter regresa a casa.",cn:"Origen de las tensiones del equipo.",cq:"Los Vengadores como grupo quedan fracturados.",dm:"Origen de Sam, Bucky y Steve como bloque.",tier:2,why:"Tras esto, los Vengadores nunca vuelven a ser el equipo de 2012."},
+{id:"strange",t:"Doctor Strange",dt:"2016-11-04",ty:"f",ph:3,sg:"I",u:"M",cr:2016.7,cl:"2016–2017",vl:"Kaecilius / Dormammu",sy:"Un neurocirujano arrogante aprende las artes místicas en Kamar-Taj y protege la Tierra de Dormammu.",ch:["strange"],ev:"Aparece la Gema del Tiempo (Ojo de Agamotto).",pc:"Thor visita a Strange en busca de Odín; Mordo se vuelve contra los hechiceros.",cn:"Magia y dimensiones.",cq:"Strange se convierte en Hechicero Supremo.",dm:"Antecedente de la magia que Doom también domina en los cómics.",tier:2,why:"Introduce la magia y al Hechicero Supremo."},
+{id:"gotg2",t:"Guardianes de la Galaxia Vol. 2",dt:"2017-05-05",ty:"f",ph:3,sg:"I",u:"M",cr:2014.2,cl:"2014",vl:"Ego",sy:"Quill conoce a su padre Ego, un Celestial.",ch:[],ev:"Primera mirada a los Celestiales.",pc:"Stakar y los Ravagers.",cn:"Celestiales.",cq:"Gamora y Nebulosa evolucionan.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"homecoming",t:"Spider-Man: Homecoming",dt:"2017-07-07",ty:"f",ph:3,sg:"I",u:"S",cr:2016.5,cl:"2016",vl:"Adrian Toomes / Buitre",sy:"Peter Parker compagina su vida de estudiante con su aprendizaje junto a Tony Stark.",ch:["peter","tony"],ev:"Peter se convierte en Spider-Man del MCU.",pc:"El Buitre y Mac Gargan.",cn:"Producción Sony/Marvel Studios.",cq:"Tony mentor de Peter.",dm:"Menor.",tier:3,why:"Origen del Spider-Man del MCU."},
+{id:"ragnarok",t:"Thor: Ragnarok",dt:"2017-11-03",ty:"f",ph:3,sg:"I",u:"M",cr:2017,cl:"2017",vl:"Hela",sy:"Thor debe regresar a Asgard para evitar el Ragnarok, mientras Hela, su hermana, conquista el trono.",ch:["thor","loki","hulk","hela"],ev:"Asgard destruido. Thor pierde un ojo y a Mjolnir. Aparece Valquiria.",pc:"La nave de los asgardianos encuentra a Thanos.",cn:"Origen del Thor actual.",cq:"Asgard ya no es un lugar, sino su gente.",dm:"Thor y Loki en Doomsday.",tier:2,why:"Tono y arco del Thor que veremos en Doomsday."},
+{id:"panther",t:"Black Panther",dt:"2018-02-16",ty:"f",ph:3,sg:"I",u:"M",cr:2016.2,cl:"2016",vl:"Erik Killmonger",sy:"T'Challa asume el trono de Wakanda y se enfrenta a Killmonger.",ch:["tchalla","shuri","mbaku"],ev:"Wakanda se revela ante el mundo.",pc:"T'Challa habla en la ONU.",cn:"Origen de Wakanda.",cq:"Wakanda sale del aislamiento.",dm:"Shuri y M'Baku en Doomsday.",tier:2,why:"Presenta a Wakanda, Shuri y M'Baku."},
+{id:"infwar",t:"Vengadores: Infinity War",dt:"2018-04-27",ty:"f",ph:3,sg:"I",u:"M",cr:2018.5,cl:"2018",vl:"Thanos",sy:"Thanos reúne las seis Gemas del Infinito para borrar a la mitad de la vida del universo.",ch:["thanos","tony","steve","thor","hulk","strange","peter","wanda","vision","natasha","sam","bucky","tchalla","shuri"],ev:"El Chasquido.",pc:"Nick Fury envía un mensaje a Carol Danvers.",cn:"Culmina diez años de películas.",cq:"El 50% de la vida desaparece.",dm:"Modelo de película con múltiples equipos que Doomsday retoma.",tier:1,why:"Estructura de crossover masivo con múltiples frentes."},
+{id:"antwasp",t:"Ant-Man y la Avispa",dt:"2018-07-06",ty:"f",ph:3,sg:"I",u:"M",cr:2018,cl:"2018",vl:"Ghost",sy:"Scott, Hope y Hank buscan a Janet van Dyne en el Reino Cuántico.",ch:["scott","hope","ghost"],ev:"Janet regresa.",pc:"Scott queda atrapado en el Reino Cuántico durante el Chasquido.",cn:"Reino Cuántico y viaje temporal.",cq:"Ant-Man es la clave del viaje temporal en Endgame.",dm:"Ghost (Hannah John-Kamen) y Ant-Man confirmados en Doomsday.",tier:3,why:"Complementaria."},
+{id:"marvel",t:"Capitana Marvel",dt:"2019-03-08",ty:"f",ph:3,sg:"I",u:"M",cr:1995,cl:"1995",vl:"Yon-Rogg / Skrulls",sy:"Carol Danvers descubre su pasado como piloto y se convierte en Capitana Marvel.",ch:["carol","fury"],ev:"Nace el título de Capitana Marvel.",pc:"Carol se une a los Vengadores.",cn:"Origen del apodo.",cq:"Carol, la más poderosa de la Tierra.",dm:"No confirmada en Doomsday.",tier:3,why:"Complementaria."},
+{id:"endgame",t:"Vengadores: Endgame",dt:"2019-04-26",ty:"f",ph:3,sg:"I",u:"M",cr:2018.9,cl:"2018–2023",vl:"Thanos",sy:"Los Vengadores supervivientes viajan en el tiempo para recuperar las Gemas y revertir el Chasquido. Tony Stark muere, Steve se retira.",ch:["thanos","tony","steve","thor","hulk","natasha","clint","scott","carol","strange","peter","tchalla","shuri","wanda","vision"],ev:"Muerte de Tony y Natasha. Steve entrega el escudo a Sam.",pc:"Sonido del martillo de Tony.",cn:"Viaje temporal; Steve vuelve al pasado.",cq:"Fin de la Saga del Infinito.",dm:"Fija la regla del viaje temporal y el estado en que Steve se retiró.",tier:1,why:"Todo el peso emocional de Doomsday nace aquí."},
+{id:"ffh",t:"Spider-Man: Lejos de casa",dt:"2019-07-02",ty:"f",ph:3,sg:"I",u:"S",cr:2024,cl:"2024 (aprox.)",vl:"Mysterio",sy:"Peter se enfrenta a Mysterio, que revela su identidad.",ch:["peter","fury"],ev:"Revelan la identidad de Spider-Man.",pc:"J. Jonah Jameson revela la identidad.",cn:"Conduce a No Way Home.",cq:"La vida de Peter cambia.",dm:"Antecedente de No Way Home.",tier:3,why:"Complementaria."},
+{id:"wanda",t:"WandaVision",dt:"2021-01-15",ty:"s",ph:4,sg:"X",u:"M",cr:2023.1,cl:"Post-Blip",vl:"Agatha Harkness",sy:"Wanda crea una realidad de sitcom en Westview para sobrellevar su duelo.",ch:["wanda","vision"],ev:"Nace la Bruja Escarlata.",pc:"Wanda estudia el Darkhold.",cn:"Conecta con Doctor Strange en el Multiverso de la Locura.",cq:"Wanda se convierte en la Bruja Escarlata.",dm:"Perfil de Wanda, no confirmada en Doomsday.",tier:2,why:"Entender a Wanda y a Vision."},
+{id:"fatws",t:"Falcon y el Soldado de Invierno",dt:"2021-03-19",ty:"s",ph:4,sg:"X",u:"M",cr:2023.2,cl:"Post-Blip",vl:"Flag Smashers / Zemo",sy:"Sam y Bucky se enfrentan al legado del escudo y de Steve.",ch:["sam","bucky","walker"],ev:"Sam acepta el escudo.",pc:"Sharon Carter es Power Broker.",cn:"Conecta con Brave New World.",cq:"Sam asume el manto de Capitán América.",dm:"Sam y Bucky confirmados en Doomsday.",tier:2,why:"Explica quién es Sam y qué significa el escudo."},
+{id:"loki1",t:"Loki (temporada 1)",dt:"2021-06-09",ty:"s",ph:4,sg:"X",u:"M",cr:2019.5,cl:"Fuera del tiempo (TVA)",vl:"Sylvie / Kang (Quien Permanece)",sy:"Un Loki de 2012 es capturado por la TVA. Se desvela la Línea Sagrada y la existencia de Quien Permanece, variante de Kang.",ch:["loki"],ev:"Se rompe la Línea Sagrada y nace el Multiverso.",pc:"Aparece Kang.",cn:"Origen del multiverso en el MCU.",cq:"Comienza la Saga del Multiverso.",dm:"Se necesita para entender el multiverso y el papel de Loki.",tier:1,why:"El origen del multiverso del MCU."},
+{id:"whatif1",t:"What If…?",dt:"2021-08-11",ty:"s",ph:4,sg:"X",u:"M",cr:2019.6,cl:"Multiverso",vl:"Ultrón / Killmonger",sy:"Serie animada que explora versiones alternativas del MCU a cargo del Vigilante.",ch:["strange","tchalla"],ev:"Aparece el Doctor Strange Supremo.",pc:"El Vigilante.",cn:"Cada capítulo es una realidad alternativa.",cq:"Uatu y las variantes.",dm:"Complementaria.",tier:3,why:"Explora el multiverso desde un ángulo animado."},
+{id:"widow",t:"Viuda Negra",dt:"2021-07-09",ty:"f",ph:4,sg:"X",u:"M",cr:2016.1,cl:"2016",vl:"Dreykov / Taskmaster",sy:"Natasha afronta su pasado con la Habitación Roja y reencuentra a su «familia» soviética, incluyendo a Yelena y Alexei.",ch:["natasha","yelena","redguardian"],ev:"Se presenta a Yelena y a Red Guardian.",pc:"Yelena recibe una misión de Valentina.",cn:"Conduce a Hawkeye y Thunderbolts*.",cq:"Yelena toma el relevo.",dm:"Yelena y Red Guardian confirmados.",tier:2,why:"Presenta a Yelena y Red Guardian."},
+{id:"shangchi",t:"Shang-Chi y la leyenda de los Diez Anillos",dt:"2021-09-03",ty:"f",ph:4,sg:"X",u:"M",cr:2024.1,cl:"Post-Blip",vl:"Wenwu / Mandarín",sy:"Shang-Chi se enfrenta a su padre Wenwu y a la organización de los Diez Anillos.",ch:["shangchi"],ev:"Los Diez Anillos pasan a Shang-Chi.",pc:"Shang-Chi se une a Wong.",cn:"Mandarín.",cq:"Shang-Chi, héroe del MCU.",dm:"Shang-Chi (Simu Liu) confirmado.",tier:3,why:"Presenta a Shang-Chi."},
+{id:"eternals",t:"Eternals",dt:"2021-11-05",ty:"f",ph:4,sg:"X",u:"M",cr:2024.2,cl:"Post-Blip",vl:"Los Desviantes / Arishem",sy:"Un grupo de seres inmortales, enviados por los Celestiales, protege a la humanidad.",ch:[],ev:"Emergencia de Tiamut.",pc:"Eros y Pip; Dane Whitman.",cn:"Celestiales.",cq:"Celestiales en la Tierra.",dm:"Menor.",tier:3,why:"Complementaria; contexto cósmico."},
+{id:"hawkeye",t:"Ojo de Halcón",dt:"2021-11-24",ty:"s",ph:4,sg:"X",u:"M",cr:2024.9,cl:"2024",vl:"Kingpin / Maya",sy:"Clint Barton y Kate Bishop se enfrentan a la mafia.",ch:["clint","yelena","kingpin"],ev:"Yelena es enviada contra Clint.",pc:"Kingpin.",cn:"Lleva a Echo y Daredevil.",cq:"Kingpin.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"nwh",t:"Spider-Man: No Way Home",dt:"2021-12-17",ty:"f",ph:4,sg:"X",u:"S",cr:2024.95,cl:"2024",vl:"Duende Verde y otros villanos del Spider-Verse",sy:"Strange lanza un hechizo para borrar la identidad de Peter y rompe el multiverso, trayendo villanos de otros universos.",ch:["peter","strange","goblin"],ev:"Llegan los otros Spider-Man. El mundo olvida a Peter Parker.",pc:"Eddie Brock ve el multiverso.",cn:"Spider-Man de Sony en el MCU.",cq:"Peter queda solo.",dm:"Consecuencias del multiverso; el Peter del MCU no está confirmado en Doomsday.",tier:1,why:"El multiverso toca a Peter y lo deja solo."},
+{id:"moonknight",t:"Moon Knight",dt:"2022-03-30",ty:"s",ph:4,sg:"X",u:"M",cr:2025,cl:"Post-Blip",vl:"Arthur Harrow",sy:"Marc Spector y Steven Grant comparten cuerpo y al dios Khonshu.",ch:[],ev:"Dioses egipcios.",pc:"Jake Lockley.",cn:"Contexto místico.",cq:"Moon Knight.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"mom",t:"Doctor Strange en el multiverso de la locura",dt:"2022-05-06",ty:"f",ph:4,sg:"X",u:"M",cr:2025.1,cl:"Post-Blip",vl:"Wanda Maximoff / Scarlet Witch",sy:"Strange protege a America Chavez de Wanda, que ansía a sus hijos del multiverso con el Darkhold.",ch:["strange","wanda"],ev:"Aparecen el Doctor Strange Supremo y los Illuminati de la Tierra-838. Wanda los mata.",pc:"Strange abre un ojo en la frente; Clea.",cn:"Incursiones.",cq:"Wanda cree haber muerto en Wundagore.",dm:"Presenta la Tierra-838, los Illuminati y los riesgos del Darkhold.",tier:1,why:"La mejor puerta de entrada al multiverso."},
+{id:"msmarvel",t:"Ms. Marvel",dt:"2022-06-08",ty:"s",ph:4,sg:"X",u:"M",cr:2025.2,cl:"Post-Blip",vl:"Clanda",sy:"Kamala Khan descubre sus poderes.",ch:[],ev:"Introduce a Kamala.",pc:"Kamala descubre que es mutante.",cn:"Conduce a Las Marvels.",cq:"Kamala Khan.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"thor4",t:"Thor: Love and Thunder",dt:"2022-07-08",ty:"f",ph:4,sg:"X",u:"M",cr:2025.3,cl:"Post-Blip",vl:"Gorr, el Carnicero de Dioses",sy:"Thor se enfrenta a Gorr junto con Jane Foster como Mighty Thor.",ch:["thor"],ev:"Muere Jane Foster. Thor adopta a Love.",pc:"Hércules.",cn:"Dioses.",cq:"Thor es padre adoptivo.",dm:"Thor está confirmado; arco de padre.",tier:3,why:"Complementaria; estado emocional de Thor."},
+{id:"shehulk",t:"She-Hulk: Defensora de héroes",dt:"2022-08-18",ty:"s",ph:4,sg:"X",u:"M",cr:2025.4,cl:"Post-Blip",vl:"Intelligencia",sy:"Jennifer Walters, abogada, se convierte en She-Hulk.",ch:["hulk"],ev:"Rompe la cuarta pared.",pc:"Cameo de Daredevil.",cn:"Daredevil.",cq:"She-Hulk.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"wf",t:"Black Panther: Wakanda Forever",dt:"2022-11-11",ty:"f",ph:4,sg:"X",u:"M",cr:2025.5,cl:"Post-Blip",vl:"Namor",sy:"Tras la muerte de T'Challa, Wakanda lidia con Namor y Talokan. Shuri se convierte en Pantera Negra.",ch:["shuri","mbaku","namor","tchalla","ironheart"],ev:"Shuri es la nueva Pantera Negra.",pc:"Hijo de T'Challa, Toussaint.",cn:"Namor.",cq:"Shuri.",dm:"Shuri, M'Baku y Namor son parte del reparto anunciado.",tier:2,why:"Presenta a Namor y a Shuri como Pantera Negra."},
+{id:"quantumania",t:"Ant-Man y la Avispa: Quantumanía",dt:"2023-02-17",ty:"f",ph:5,sg:"X",u:"M",cr:2026.1,cl:"Post-Blip",vl:"Kang el Conquistador",sy:"Scott y su familia quedan atrapados en el Reino Cuántico, donde Kang gobierna.",ch:["scott","hope"],ev:"Aparece Kang el Conquistador. Es derrotado.",pc:"Múltiples Kangs.",cn:"Kang.",cq:"Kang amenaza el multiverso.",dm:"Kang fue el antagonista planeado; tras salir Jonathan Majors, Marvel reorientó la saga hacia Doom.",tier:2,why:"Explica el cambio de villano principal del Multiverso."},
+{id:"gotg3",t:"Guardianes de la Galaxia Vol. 3",dt:"2023-05-05",ty:"f",ph:5,sg:"X",u:"M",cr:2026.2,cl:"Post-Blip",vl:"Alto Evolucionador",sy:"Los Guardianes salvan a Rocket.",ch:[],ev:"El equipo se disuelve.",pc:"Star-Lord regresa a la Tierra.",cn:"Cierre del equipo.",cq:"Guardianes retirados.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"secret",t:"Invasión secreta",dt:"2023-06-21",ty:"s",ph:5,sg:"X",u:"M",cr:2026.3,cl:"Post-Blip",vl:"Gravik / Skrulls",sy:"Nick Fury afronta una facción rebelde de Skrulls.",ch:["fury"],ev:"Muerte de Maria Hill.",pc:"Fury regresa.",cn:"Skrulls.",cq:"Fury se retira.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"loki2",t:"Loki (temporada 2)",dt:"2023-10-05",ty:"s",ph:5,sg:"X",u:"M",cr:2019.55,cl:"Fuera del tiempo (TVA)",vl:"Kang (Victor Timely) / Miss Minutes",sy:"Loki y la TVA luchan contra la ramificación incontrolada del multiverso. Loki asume la carga de sostener el Telar de la Realidad.",ch:["loki"],ev:"Loki se convierte en el Dios de las Historias.",pc:"Ninguna relevante.",cn:"Multiverso.",cq:"Loki, centro del multiverso.",dm:"Loki sostiene el multiverso en el MCU; su papel en Doomsday es clave.",tier:1,why:"Cómo se sostiene el multiverso y qué es Loki ahora."},
+{id:"marvels",t:"Las Marvels",dt:"2023-11-10",ty:"f",ph:5,sg:"X",u:"M",cr:2026.4,cl:"Post-Blip",vl:"Dar-Benn",sy:"Carol, Monica y Kamala intercambian posiciones cada vez que usan sus poderes.",ch:["carol"],ev:"Aparece el príncipe Yan.",pc:"Hank McCoy / Bestia.",cn:"Beast (Kelsey Grammer) aparece; ahora en Doomsday.",cq:"Conduce a los X-Men.",dm:"Primer vistazo a Bestia (Kelsey Grammer), también en Doomsday.",tier:3,why:"Complementaria; escena postcréditos con Bestia."},
+{id:"echo",t:"Echo",dt:"2024-01-09",ty:"s",ph:5,sg:"X",u:"M",cr:2026.5,cl:"Post-Blip",vl:"Kingpin",sy:"Maya Lopez regresa a su comunidad.",ch:["kingpin"],ev:"Origen de Echo.",pc:"Ninguna relevante.",cn:"Daredevil.",cq:"Kingpin.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"dp3",t:"Deadpool y Lobezno",dt:"2024-07-26",ty:"f",ph:5,sg:"X",u:"M",cr:2026.6,cl:"Post-Blip",vl:"Cassandra Nova",sy:"La TVA recluta a Wade Wilson para evitar la desaparición de su universo; viaja al Vacío con una variante de Lobezno.",ch:["deadpool","wolverine"],ev:"Entran los X-Men de Fox en el MCU.",pc:"Sin relevancia.",cn:"Fox + TVA + el Vacío.",cq:"Muestra el cruce de universos.",dm:"Primer cruce explícito Fox–MCU. Deadpool y Lobezno no figuran en el reparto confirmado.",tier:1,why:"Cruce Fox–MCU y el Vacío."},
+{id:"agatha",t:"Agatha, ¿quién si no?",dt:"2024-09-18",ty:"s",ph:5,sg:"X",u:"M",cr:2026.7,cl:"Post-Blip",vl:"Agatha / Rio Vidal",sy:"Agatha Harkness recupera sus poderes con un aquelarre.",ch:["wanda"],ev:"Billy Maximoff.",pc:"Ninguna relevante.",cn:"Wanda.",cq:"Billy.",dm:"Menor.",tier:3,why:"Complementaria."},
+{id:"bnw",t:"Capitán América: Brave New World",dt:"2025-02-14",ty:"f",ph:5,sg:"X",u:"M",cr:2026.8,cl:"Post-Blip",vl:"Thaddeus Ross / Hulk Rojo",sy:"Sam Wilson, el nuevo Capitán América, afronta una crisis internacional con el presidente Ross.",ch:["sam","ross"],ev:"Aparece la Isla Celestial.",pc:"Sterns / El Líder.",cn:"Isla Celestial.",cq:"Sam, Capitán América.",dm:"Sam Wilson confirmado en Doomsday.",tier:2,why:"Primer film de Sam como Capitán América."},
+{id:"dd",t:"Daredevil: Born Again",dt:"2025-03-04",ty:"s",ph:5,sg:"X",u:"M",cr:2026.9,cl:"Post-Blip",vl:"Kingpin",sy:"Matt Murdock se enfrenta a Wilson Fisk, ahora alcalde.",ch:["daredevil","kingpin"],ev:"Fisk gana la alcaldía.",pc:"Ninguna.",cn:"Calle.",cq:"Daredevil.",dm:"Sin confirmar para Doomsday.",tier:3,why:"Complementaria."},
+{id:"tbolts",t:"Thunderbolts*",dt:"2025-05-02",ty:"f",ph:5,sg:"X",u:"M",cr:2026.95,cl:"Post-Blip",vl:"Bob / Sentry (Vacío)",sy:"Yelena, Bucky, Ghost, Red Guardian y John Walker, atrapados por Valentina Allegra de Fontaine, se enfrentan a Bob, que se transforma en Sentry y en el Vacío.",ch:["yelena","bucky","redguardian","ghost","walker","sentry"],ev:"Nace el equipo que se presenta públicamente como «Nuevos Vengadores».",pc:"Aparece la nave de los Cuatro Fantásticos ante los Nuevos Vengadores.",cn:"Enlaza con The Fantastic Four: First Steps.",cq:"Los Nuevos Vengadores son oficiales.",dm:"Yelena, Bucky, Red Guardian, Ghost y Walker están en Doomsday. Sentry no figura en el reparto confirmado.",tier:1,why:"Aquí se forma el equipo de Doomsday."},
+{id:"ff",t:"Los 4 Fantásticos: Primeros pasos",dt:"2025-07-25",ty:"f",ph:6,sg:"X",u:"M",cr:2026.99,cl:"Tierra-828 (años 60 retrofuturistas)",vl:"Galactus / Silver Surfer",sy:"La Primera Familia de Marvel debuta en el MCU en la Tierra-828 y se enfrenta a Galactus y a la Silver Surfer, en el contexto del nacimiento de Franklin.",ch:["reed","sue","johnny","ben","surfer","galactus","doom"],ev:"Nacimiento de Franklin Richards. Galactus es desviado.",pc:"Victor von Doom (Robert Downey Jr.) hace una breve aparición.",cn:"Doom conecta con Doomsday.",cq:"Conduce a Doomsday.",dm:"Reed, Sue, Johnny y Ben están confirmados.",tier:1,why:"Los Cuatro Fantásticos, que llegan al MCU en Doomsday."},
+{id:"ironheart",t:"Ironheart",dt:"2025-06-24",ty:"s",ph:6,sg:"X",u:"M",cr:2027,cl:"Post-Blip",vl:"Parker Robbins / El Capucha",sy:"Riri Williams crea su propia armadura y se enfrenta a lo místico.",ch:["ironheart"],ev:"Riri y la tecnología.",pc:"Ninguna.",cn:"Tecnología.",cq:"Riri.",dm:"Sin confirmar.",tier:3,why:"Complementaria."},
+{id:"doomsday",t:"Vengadores: Doomsday",dt:"2026-12-18",ty:"f",ph:6,sg:"X",u:"M",cr:2028,cl:"Estreno 18 dic 2026",vl:"Victor von Doom (Robert Downey Jr.)",sy:"Heroes de «tres universos distintos» se enfrentan a una amenaza existencial. La sinopsis completa no es pública.",ch:["doom","thor","steve","sam","bucky","loki","shuri","reed","sue","johnny","ben","xavier","magneto","cyclops","nightcrawler","beast","mystique","gambit","scott","mbaku","shangchi","yelena","redguardian","ghost","walker","namor"],ev:"Sin información oficial de la trama.",pc:"Pendiente.",cn:"Conduce a Secret Wars.",cq:"Pendiente.",dm:"Es la película protagonista de este archivo.",tier:1,why:"La película."},
+{id:"secretwars",t:"Vengadores: Secret Wars",dt:"2027-12-17",ty:"f",ph:6,sg:"X",u:"M",cr:2029,cl:"Estreno 17 dic 2027",vl:"Sin anunciar",sy:"Cierra la Saga del Multiverso. Los Russo vuelven a dirigir.",ch:[],ev:"—",pc:"—",cn:"—",cq:"—",dm:"La siguiente película tras Doomsday.",tier:3,why:"El cierre de la saga."},
+/* No MCU */
+{id:"xmen",t:"X-Men (2000)",dt:"2000-07-14",ty:"f",ph:0,sg:"N",u:"F",cr:1999.1,cl:"Fox",vl:"Magneto",sy:"Los mutantes del profesor Xavier se enfrentan a Magneto. Primer éxito del cine superheroico moderno.",ch:["xavier","magneto","wolverine","mystique"],ev:"Origen de los X-Men del cine.",pc:"—",cn:"Franquicia Fox.",cq:"Franquicia Fox.",dm:"Xavier, Magneto, Mystique y otros del reparto de Fox vuelven en Doomsday.",tier:3,why:"Contexto Fox."},
+{id:"dofp",t:"X-Men: Días del futuro pasado",dt:"2014-05-23",ty:"f",ph:0,sg:"N",u:"F",cr:1999.2,cl:"Fox",vl:"Sentinels",sy:"Wolverine viaja al pasado para reescribir el destino de los mutantes.",ch:["xavier","magneto","mystique","wolverine","beast"],ev:"Los X-Men reescriben su historia.",pc:"Apocalipsis.",cn:"Franquicia Fox.",cq:"Línea temporal alternativa.",dm:"Contexto de Xavier y Magneto.",tier:3,why:"Contexto Fox."},
+{id:"logan",t:"Logan",dt:"2017-03-03",ty:"f",ph:0,sg:"N",u:"F",cr:1999.3,cl:"Fox",vl:"Pierce / Transigen",sy:"Un Logan envejecido protege a una niña mutante.",ch:["wolverine","xavier"],ev:"Muere Logan.",pc:"—",cn:"Cierra la saga Fox de Wolverine.",cq:"Fin de la historia de ese Logan.",dm:"No relacionado directamente.",tier:3,why:"Cierre de Logan."},
+{id:"itsv",t:"Spider-Man: Un nuevo universo",dt:"2018-12-14",ty:"f",ph:0,sg:"N",u:"S",cr:1999.4,cl:"Sony Animation",vl:"Kingpin",sy:"Miles Morales se convierte en Spider-Man; aparecen versiones alternativas del héroe.",ch:["miles","peter"],ev:"Miles y otros Spider-People.",pc:"—",cn:"Spider-Verse.",cq:"Miles Morales.",dm:"No forma parte del MCU.",tier:3,why:"El Miles Morales cinematográfico."},
+{id:"atsv",t:"Spider-Man: Cruzando el Multiverso",dt:"2023-06-02",ty:"f",ph:0,sg:"N",u:"S",cr:1999.5,cl:"Sony Animation",vl:"La Mancha",sy:"Miles viaja por el multiverso y se enfrenta a la Sociedad Spider.",ch:["miles"],ev:"Miles descubre el «canon».",pc:"—",cn:"Spider-Verse.",cq:"Miles.",dm:"No forma parte del MCU.",tier:3,why:"Contexto del multiverso Sony."},
+{id:"ff05",t:"Los 4 Fantásticos (2005)",dt:"2005-07-08",ty:"f",ph:0,sg:"N",u:"F",cr:1999.6,cl:"Fox",vl:"Victor Von Doom",sy:"Reed, Sue, Johnny y Ben obtienen poderes cósmicos. Su archienemigo es Doom, interpretado por Julian McMahon.",ch:["reed","sue","johnny","ben","doom"],ev:"Doom en el cine anterior.",pc:"—",cn:"Doom, antes del MCU.",cq:"—",dm:"Contexto de Doom en el cine.",tier:3,why:"Para comparar a Doom en el cine."}
+];
+/* ===== PERSONAJES =====
+k: h héroe · a antihéroe · v villano · dm: c=en el reparto confirmado de Doomsday · n=no figura en el reparto confirmado · x=no aplica
+s: [fuerza, velocidad, resistencia, inteligencia, magia, tecnología, combate] — valoración editorial 1-10 */
+const C=[
+{id:"doom",n:"Victor von Doom",a:"Doctor Doom",k:"v",u:"Cómics / MCU",f:"Los 4 Fantásticos: Primeros pasos (2025, escena postcréditos)",l:"Vengadores: Doomsday (2026)",c:"#38e08c",fx:"doom",dm:"c",actor:"Robert Downey Jr.",
+ o:"Creado por Stan Lee y Jack Kirby en Fantastic Four #5 (1961). En el MCU lo interpreta Robert Downey Jr., anunciado en la Comic-Con de San Diego de 2024.",
+ p:"Orgulloso, calculador y obsesionado con demostrar que es superior a quienes lo rodean. En los cómics se considera un monarca benévolo; en el MCU su carácter aún no se ha mostrado más allá de su aparición breve y del tráiler.",
+ pw:"Intelecto de genio científico; maestría en magia; armadura propulsada y armada. En el MCU, el tráiler de Doomsday muestra a Doom deteniendo el golpe de Stormbreaker de Thor.",
+ w:"Soberbia, obsesión con el control y una vulnerabilidad personal: su relación con Reed Richards y con su propia cicatriz.",
+ g:"Armadura de Doom, con tecnología latveriana. Máscara metálica. Doombots (cómics).",
+ fam:["Cynthia von Doom (madre, cómics)","Werner (padre, cómics)"],al:["Latveria"],en:["reed","sue","johnny","ben"],tm:[],
+ h:"En los cómics, Victor nace en Latveria, hijo de una gitana hechicera que muere tratando de pactar con demonios. Estudia en Estados Unidos, donde coincide con Reed Richards. Un experimento fallido le desfigura la cara; el desprecio de Reed, a quien culpa del accidente, lo marca. Viaja al Tíbet, forja su armadura y regresa a Latveria como su gobernante.",
+ ev:"Del cómic clásico del 61 al God Emperor Doom de Secret Wars (2015). En cine ha tenido versiones previas (Julian McMahon, Toby Kebbell). Primer Doom del MCU: Robert Downey Jr.",
+ st:"Aparece al final de Los 4 Fantásticos: Primeros pasos y es el villano de Vengadores: Doomsday.",
+ d:"Protagonista del archivo. Es la amenaza central de Doomsday y, según Marvel, el rival que conducirá a Secret Wars.",
+ s:[7,5,8,10,9,10,6],mo:"Poder absoluto y control del futuro a través de la ciencia y la magia.",mv:"En Secret Wars (2015), Doom reconstruye lo que queda del multiverso como Battleworld."},
+{id:"sentry",n:"Robert «Bob» Reynolds",a:"Sentry / El Vacío",k:"a",u:"MCU",f:"Thunderbolts* (2025)",l:"Thunderbolts* (2025)",c:"#f2b84b",fx:"gold",dm:"n",actor:"Lewis Pullman",
+ o:"Sujeto de pruebas del Proyecto Sentry de Valentina Allegra de Fontaine.",p:"Cálido y frágil emocionalmente, con una sombra interior llamada el Vacío.",
+ pw:"Fuerza sobrehumana, vuelo y energía dorada. Su lado oscuro es una masa de oscuridad que consume.",w:"Su estado mental: el Vacío se alimenta de su culpa.",g:"Ninguno.",
+ fam:["Sin familia conocida."],al:["yelena"],en:["Valentina Allegra de Fontaine"],tm:["tboltsteam"],
+ h:"Bob, un hombre normal, es sometido a experimentos. Se transforma en Sentry y su otra mitad, el Vacío, destruye su entorno. Yelena logra llegar a él.",
+ ev:"Del cómic (héroe con un lado oscuro) al MCU donde se basa en la salud mental.",st:"Tras Thunderbolts*, pasa a los Nuevos Vengadores. No figura en el reparto confirmado de Doomsday.",d:"Dato: no consta oficialmente en Doomsday; cualquier rol es especulación.",s:[10,8,9,3,0,0,3]},
+{id:"thor",n:"Thor Odinson",a:"Thor",k:"h",u:"MCU",f:"Thor (2011)",l:"Thor: Love and Thunder (2022)",c:"#4aa8ff",fx:"lightning",dm:"c",actor:"Chris Hemsworth",
+ o:"Príncipe de Asgard, hijo de Odín y Frigga.",p:"Orgulloso en su juventud, hoy más humilde. Cercano a su hija adoptiva, Love.",
+ pw:"Fuerza divina, control de los rayos, vuelo con Stormbreaker o Mjolnir.",w:"Impulsivo. Su poder depende de su arma.",g:"Mjolnir, Stormbreaker.",
+ fam:["Odín (padre)","Frigga (madre)","Loki (hermano adoptivo)","Hela (hermana)","Love (hija adoptiva)"],al:["loki","steve","hulk","strange"],en:["thanos","hela","doom"],tm:["avengers"],
+ h:"Desterrado de Asgard, aprende humildad, vence a Loki, pierde a Frigga, a Odín y a Asgard. Con Thanos pierde a Heimdall, a Loki y a la mitad de su pueblo. En Endgame se rinde y luego recupera su valor.",ev:"De príncipe arrogante a rey sin trono. En el tráiler de Doomsday reza por fuerza para volver con su hija.",
+ st:"En el tráiler de Doomsday se reencuentra con Steve Rogers y se enfrenta a Doom.",d:"Uno de los héroes protagonistas del tráiler.",s:[10,7,10,6,7,3,9]},
+{id:"loki",n:"Loki Laufeyson",a:"Loki",k:"a",u:"MCU",f:"Thor (2011)",l:"Loki, temporada 2 (2023)",c:"#38b36a",fx:"loki",dm:"c",actor:"Tom Hiddleston",
+ o:"Hijo de Laufey, rey de los Gigantes de Hielo, criado por Odín como un príncipe de Asgard.",p:"Ingenioso, narcisista, seductor y profundamente inseguro. Evoluciona hacia el sacrificio.",
+ pw:"Magia, ilusiones, cambio de forma y teletransporte.",w:"Su ego y su necesidad de ser aceptado.",g:"Dagas, cetro (antes).",
+ fam:["Odín","Frigga","Thor","Laufey"],al:["thor","Sylvie","Mobius"],en:["thanos","Kang"],tm:[],
+ h:"Intenta conquistar la Tierra, es derrotado y captura la TVA. Un Loki de 2012 escapa con el Teseracto y se convierte en variante. Al final, como Dios de las Historias, sostiene el multiverso.",ev:"De villano a protector del tiempo.",
+ st:"Confirmado en Doomsday. El tráiler lo muestra cerca del escenario de Steve Rogers.",d:"Pieza clave del multiverso.",s:[5,6,6,9,9,2,6],mo:"Poder, reconocimiento y, finalmente, protección de la Línea Sagrada.",mv:"Sostiene el multiverso al final de Loki T2."},
+{id:"steve",n:"Steven Grant Rogers",a:"Capitán América",k:"h",u:"MCU",f:"Capitán América: El primer vengador (2011)",l:"Vengadores: Endgame (2019)",c:"#4a7bd0",fx:"hud",dm:"c",actor:"Chris Evans",
+ o:"Joven de Brooklyn convertido en supersoldado en 1943.",p:"Leal, íntegro y terco.",pw:"Fuerza, velocidad y resistencia al límite humano; táctico.",w:"Humano; se aísla.",g:"Escudo de vibranium (entregado a Sam).",
+ fam:["Bucky (hermano de armas)"],al:["bucky","sam","tony"],en:["redskull","thanos"],tm:["avengers"],
+ h:"Congelado en 1945, despierta en 2012, lidera a los Vengadores y vuelve al pasado para vivir con Peggy Carter.",ev:"De soldado a líder moral.",
+ st:"Retornó en el tráiler de Doomsday, alzando a Mjolnir. Qué línea de tiempo habita no está explicado oficialmente.",d:"Su regreso es uno de los mayores anuncios.",s:[8,6,8,7,0,3,10]},
+{id:"sam",n:"Samuel Thomas Wilson",a:"Capitán América / Falcon",k:"h",u:"MCU",f:"Capitán América: El soldado de invierno (2014)",l:"Capitán América: Brave New World (2025)",c:"#c9ced8",fx:"hud",dm:"c",actor:"Anthony Mackie",
+ o:"Antiguo paracaidista de la fuerza aérea y orientador de veteranos.",p:"Pragmático y empático.",pw:"Combate aéreo; escudo.",w:"Sin superpoderes.",g:"Alas Redwing, escudo de vibranium.",
+ fam:["Sarah (hermana)"],al:["bucky","steve"],en:["ross"],tm:["avengers"],
+ h:"Recibe el escudo de Steve. Debate si puede estar a su altura y asume el cargo en Brave New World.",ev:"De Falcon a Capitán América.",st:"Confirmado.",d:"Su aceptación como Capitán América.",s:[6,7,6,7,0,6,8]},
+{id:"bucky",n:"James Buchanan Barnes",a:"Soldado de Invierno / White Wolf",k:"a",u:"MCU",f:"Capitán América: El primer vengador (2011)",l:"Thunderbolts* (2025)",c:"#9aa3b2",fx:"hud",dm:"c",actor:"Sebastian Stan",
+ o:"Amigo de Steve; HYDRA lo convirtió en asesino.",p:"Redimido, sarcástico.",pw:"Fuerza, brazo de metal.",w:"Trauma.",g:"Brazo de vibranium.",fam:["Familia Barnes"],al:["steve","sam"],en:["hydra"],tm:["tboltsteam"],
+ h:"Soldado de HYDRA, se libera y se une a Steve. Ahora es congresista y miembro de los Nuevos Vengadores.",ev:"De asesino a político.",st:"Confirmado.",d:"Conexión emocional con Steve.",s:[7,7,7,5,0,3,9]},
+{id:"hulk",n:"Bruce Banner",a:"Hulk",k:"h",u:"MCU",f:"El Increíble Hulk (2008)",l:"She-Hulk (2022)",c:"#5aa640",fx:"hud",dm:"n",actor:"Mark Ruffalo",
+ o:"Científico expuesto a radiación gamma.",p:"Tranquilo; Hulk es furia.",pw:"Fuerza sin límite, regeneración.",w:"Ira.",g:"Ninguno.",fam:["Betty Ross"],al:["thor","tony"],en:["Abominación"],tm:["avengers"],
+ h:"Es Hulk, un Banner Hulk, vuelve a un cuerpo mixto.",ev:"De monstruo a genio.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[10,5,10,10,0,8,6]},
+{id:"peter",n:"Peter Benjamin Parker",a:"Spider-Man",k:"h",u:"MCU (Sony)",f:"Capitán América: Civil War (2016)",l:"Spider-Man: Brand New Day (2026)",c:"#e23636",fx:"web",dm:"n",actor:"Tom Holland",
+ o:"Adolescente de Queens con poderes arácnidos.",p:"Bienintencionado y curioso.",pw:"Fuerza, agilidad, sentido arácnido.",w:"Bondad.",g:"Lanzarredes.",fam:["tía May (fallecida en NWH)"],al:["tony"],en:["goblin"],tm:[],
+ h:"Mentorizado por Tony, pierde su identidad pública y es olvidado por todos.",ev:"De aprendiz a héroe solitario.",st:"Spider-Man: Brand New Day se estrenó el 31 de julio de 2026; no figura en el reparto confirmado de Doomsday.",d:"Sin confirmación.",s:[7,9,7,9,0,8,8]},
+{id:"miles",n:"Miles Gonzalo Morales",a:"Spider-Man (Miles)",k:"h",u:"Sony Animation / Cómics",f:"Spider-Man: Un nuevo universo (2018)",l:"Spider-Man: Cruzando el Multiverso (2023)",c:"#ff3a3a",fx:"web",dm:"x",actor:"Shameik Moore (voz, animación)",
+ o:"Adolescente de Brooklyn en los cómics Ultimate y en la animación de Sony. No debe confundirse con el Peter Parker del MCU.",p:"Creativo.",pw:"Camuflaje, veneno.",w:"Inexperiencia.",g:"Traje negro y rojo.",fam:["Jefferson Davis","Rio Morales"],al:["peter"],en:["Kingpin"],tm:[],
+ h:"En el cómic y en el cine de animación de Sony, Miles es un Spider-Man. En el MCU de acción real no tiene aparición.",ev:"Existe en varios universos.",st:"Sin aparición en acción real.",d:"Ninguna.",s:[7,8,7,8,0,6,7]},
+{id:"strange",n:"Stephen Strange",a:"Doctor Strange",k:"h",u:"MCU",f:"Doctor Strange (2016)",l:"Doctor Strange en el multiverso de la locura (2022)",c:"#ff8a1f",fx:"portal",dm:"n",actor:"Benedict Cumberbatch",
+ o:"Neurocirujano que se convierte en Hechicero Supremo.",p:"Arrogante, humilde.",pw:"Magia, portales.",w:"Rigidez.",g:"Ojo de Agamotto, Capa.",fam:["Christine Palmer"],al:["wong"],en:["dormammu"],tm:["avengers"],
+ h:"Hechicero Supremo de la Tierra, responsable de No Way Home.",ev:"Del ego al sacrificio.",st:"No figura en el reparto confirmado.",d:"Mago clave del multiverso.",s:[4,5,6,9,10,5,7]},
+{id:"wanda",n:"Wanda Maximoff",a:"Bruja Escarlata",k:"a",u:"MCU",f:"Capitán América: El soldado de invierno (2014)",l:"Agatha, ¿quién si no? (2024)",c:"#c8202a",fx:"portal",dm:"n",actor:"Elizabeth Olsen",
+ o:"Sokovia; experimentos de HYDRA.",p:"Emocional y dolida.",pw:"Telequinesis, manipulación de realidad.",w:"Duelo.",g:"Darkhold.",fam:["Pietro","Vision","Billy","Tommy"],al:["vision"],en:["strange"],tm:[],
+ h:"Pierde a Vision, crea Westview, abraza el Darkhold. Se sacrifica al derrumbar Wundagore.",ev:"De víctima a villana a madre.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[7,6,6,6,10,2,6]},
+{id:"vision",n:"Vision",a:"Vision",k:"h",u:"MCU",f:"Vengadores: La era de Ultrón (2015)",l:"WandaVision (2021)",c:"#7a6ad8",fx:"hud",dm:"n",actor:"Paul Bettany",
+ o:"Creado de Ultrón, Jarvis y la Gema de la Mente.",p:"Lógico, compasivo.",pw:"Densidad variable, vuelo.",w:"Gema.",g:"Gema de la Mente.",fam:["Wanda","Billy","Tommy"],al:["wanda"],en:["thanos"],tm:["avengers"],
+ h:"Muere dos veces. Aparece en VisionQuest, una serie anunciada por Marvel Studios.",ev:"De IA a persona.",st:"Protagoniza VisionQuest; no figura en el reparto confirmado de Doomsday.",d:"Sin confirmación.",s:[8,7,9,9,3,10,6]},
+{id:"yelena",n:"Yelena Belova",a:"Viuda Negra",k:"a",u:"MCU",f:"Viuda Negra (2021)",l:"Thunderbolts* (2025)",c:"#d94a4a",fx:"hud",dm:"c",actor:"Florence Pugh",
+ o:"Entrenada en la Habitación Roja.",p:"Sarcástica, protectora.",pw:"Combate y espionaje.",w:"Duelo.",g:"Trajes y armas.",fam:["Natasha (hermana)","Alexei"],al:["bucky","redguardian"],en:["Valentina"],tm:["tboltsteam"],
+ h:"Sucede a Natasha, lidera a los Nuevos Vengadores.",ev:"De asesina a heroína.",st:"Confirmada.",d:"Líder emocional del equipo.",s:[5,7,5,7,0,5,9]},
+{id:"tchalla",n:"T'Challa",a:"Pantera Negra",k:"h",u:"MCU",f:"Capitán América: Civil War (2016)",l:"Wakanda Forever (2022)",c:"#8a8fa0",fx:"hud",dm:"x",actor:"Chadwick Boseman (†)",
+ o:"Rey de Wakanda.",p:"Justo.",pw:"Hierba corazón.",w:"Humano.",g:"Traje de vibranium.",fam:["Shuri","Ramonda"],al:["shuri"],en:["Killmonger"],tm:["wakanda"],
+ h:"Muere antes de Wakanda Forever. Se cita su hijo.",ev:"De príncipe a rey.",st:"Fallecido.",d:"Su sucesión es Shuri.",s:[7,8,8,8,0,8,9]},
+{id:"shuri",n:"Shuri",a:"Pantera Negra",k:"h",u:"MCU",f:"Black Panther (2018)",l:"Wakanda Forever (2022)",c:"#7ad0ff",fx:"hud",dm:"c",actor:"Letitia Wright",
+ o:"Princesa de Wakanda.",p:"Ingeniosa.",pw:"Inventora.",w:"Duelo.",g:"Traje de Pantera Negra.",fam:["T'Challa","Ramonda"],al:["mbaku"],en:["namor"],tm:["wakanda"],
+ h:"Sucede a su hermano.",ev:"De ingeniera a Pantera.",st:"Confirmada.",d:"Representa a Wakanda.",s:[6,7,6,10,0,10,7]},
+{id:"reed",n:"Reed Richards",a:"Mr. Fantástico",k:"h",u:"MCU (Tierra-828)",f:"Los 4 Fantásticos: Primeros pasos (2025)",l:"Los 4 Fantásticos: Primeros pasos (2025)",c:"#2f6edb",fx:"hud",dm:"c",actor:"Pedro Pascal",
+ o:"Científico que lidera la Primera Familia.",p:"Racional.",pw:"Cuerpo elástico.",w:"Obsesión.",g:"Fantasticar.",fam:["Sue","Franklin"],al:["sue","johnny","ben"],en:["doom"],tm:["ff"],
+ h:"Pierde un hijo en la ficción y retoma su proyecto.",ev:"De científico a padre.",st:"Confirmado. No hay otros Reed del MCU confirmados.",d:"Rival principal de Doom.",s:[3,5,5,10,0,10,4]},
+{id:"sue",n:"Susan Storm Richards",a:"Mujer Invisible",k:"h",u:"MCU (Tierra-828)",f:"Los 4 Fantásticos: Primeros pasos (2025)",l:"Los 4 Fantásticos: Primeros pasos (2025)",c:"#5aa0ff",fx:"hud",dm:"c",actor:"Vanessa Kirby",
+ o:"Hermana de Johnny.",p:"Fuerte.",pw:"Invisibilidad, campos.",w:"Agotamiento.",g:"Ninguna.",fam:["Reed","Franklin"],al:["reed"],en:["doom"],tm:["ff"],
+ h:"Madre de Franklin.",ev:"De ayudante a líder.",st:"Confirmada.",d:"Clave en Doom.",s:[3,5,6,9,0,6,6]},
+{id:"johnny",n:"Jonathan «Johnny» Storm",a:"Antorcha Humana",k:"h",u:"MCU (Tierra-828)",f:"Los 4 Fantásticos: Primeros pasos (2025)",l:"Los 4 Fantásticos: Primeros pasos (2025)",c:"#ff6a2a",fx:"hud",dm:"c",actor:"Joseph Quinn",
+ o:"Hermano de Sue.",p:"Impulsivo.",pw:"Fuego.",w:"Impulsividad.",g:"Ninguna.",fam:["Sue"],al:["ben"],en:["doom"],tm:["ff"],
+ h:"Piloto.",ev:"De temerario a miembro.",st:"Confirmado.",d:"Miembro.",s:[3,8,6,5,0,3,6]},
+{id:"ben",n:"Benjamin «Ben» Grimm",a:"La Cosa",k:"h",u:"MCU (Tierra-828)",f:"Los 4 Fantásticos: Primeros pasos (2025)",l:"Los 4 Fantásticos: Primeros pasos (2025)",c:"#d28a3a",fx:"hud",dm:"c",actor:"Ebon Moss-Bachrach",
+ o:"Antiguo piloto.",p:"Leal.",pw:"Fuerza.",w:"Aspecto.",g:"Ninguna.",fam:["Reed (amigo)"],al:["reed"],en:["doom"],tm:["ff"],
+ h:"Piloto del equipo.",ev:"De piloto a héroe.",st:"Confirmado.",d:"Miembro.",s:[9,3,10,4,0,3,7]},
+{id:"deadpool",n:"Wade Wilson",a:"Deadpool",k:"a",u:"Fox / MCU",f:"X-Men Orígenes: Lobezno (2009)",l:"Deadpool y Lobezno (2024)",c:"#c8202a",fx:"hud",dm:"n",actor:"Ryan Reynolds",
+ o:"Mercenario con factor curativo.",p:"Irreverente.",pw:"Regeneración.",w:"Cabeza.",g:"Katanas.",fam:["Vanessa"],al:["wolverine"],en:["Cassandra Nova"],tm:[],
+ h:"Entra al MCU en D&W.",ev:"De Fox a MCU.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[5,6,8,4,0,3,9]},
+{id:"wolverine",n:"James «Logan» Howlett",a:"Lobezno",k:"a",u:"Fox / MCU",f:"X-Men (2000)",l:"Deadpool y Lobezno (2024)",c:"#e6b800",fx:"hud",dm:"n",actor:"Hugh Jackman",
+ o:"Mutante con garras.",p:"Rudo.",pw:"Regeneración, garras.",w:"Magnetismo.",g:"Adamantium.",fam:["Laura"],al:["deadpool"],en:["Cassandra Nova"],tm:[],
+ h:"En D&W aparece una variante.",ev:"Del Fox al MCU.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[6,6,9,5,0,2,10]},
+{id:"shangchi",n:"Xu Shang-Chi",a:"Shang-Chi",k:"h",u:"MCU",f:"Shang-Chi (2021)",l:"Shang-Chi (2021)",c:"#e8b030",fx:"hud",dm:"c",actor:"Simu Liu",
+ o:"Hijo de Wenwu.",p:"Humilde.",pw:"Kung fu.",w:"Dudas.",g:"Diez Anillos.",fam:["Wenwu","Xialing"],al:["strange"],en:["Wenwu"],tm:[],
+ h:"Hereda los Diez Anillos.",ev:"De botones a héroe.",st:"Confirmado; el tráiler lo muestra enfrentándose a Gambit.",d:"Miembro.",s:[6,8,6,6,5,3,10]},
+{id:"carol",n:"Carol Danvers",a:"Capitana Marvel",k:"h",u:"MCU",f:"Capitana Marvel (2019)",l:"Las Marvels (2023)",c:"#d4b01c",fx:"hud",dm:"n",actor:"Brie Larson",
+ o:"Piloto.",p:"Segura.",pw:"Energía.",w:"Orgullo.",g:"Ninguno.",fam:["Maria","Monica"],al:["fury"],en:["Dar-Benn"],tm:[],
+ h:"Aliada.",ev:"De piloto a heroína.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[9,9,9,6,0,2,8]},
+{id:"scott",n:"Scott Lang",a:"Ant-Man",k:"h",u:"MCU",f:"Ant-Man (2015)",l:"Quantumanía (2023)",c:"#d0301f",fx:"hud",dm:"c",actor:"Paul Rudd",
+ o:"Ex presidiario.",p:"Cálido.",pw:"Tamaño.",w:"Humano.",g:"Traje Pym.",fam:["Cassie"],al:["hope"],en:["Kang"],tm:["avengers"],
+ h:"Derrota a Kang.",ev:"De ladrón a héroe.",st:"Confirmado.",d:"Alivio.",s:[5,6,5,7,0,6,6]},
+{id:"hope",n:"Hope van Dyne",a:"La Avispa",k:"h",u:"MCU",f:"Ant-Man (2015)",l:"Quantumanía (2023)",c:"#e8c030",fx:"hud",dm:"n",actor:"Evangeline Lilly",
+ o:"Hija de Hank.",p:"Disciplinada.",pw:"Alas.",w:"Humano.",g:"Traje.",fam:["Hank","Janet"],al:["scott"],en:["Kang"],tm:[],
+ h:"Líder.",ev:"De hija a heroína.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[5,8,5,7,0,6,8]},
+{id:"namor",n:"Namor McKenzie",a:"Namor",k:"a",u:"MCU",f:"Wakanda Forever (2022)",l:"Wakanda Forever (2022)",c:"#2fb8c0",fx:"hud",dm:"c",actor:"Tenoch Huerta",
+ o:"Rey de Talokan.",p:"Orgulloso.",pw:"Vuelo.",w:"Fuera del agua.",g:"Ninguno.",fam:["Talokan"],al:["Talokan"],en:["Wakanda"],tm:[],
+ h:"Entra en conflicto.",ev:"De villano a anti.",st:"Anunciado en el reparto de Doomsday.",d:"Aliado o enemigo.",s:[9,8,9,6,0,2,8]},
+{id:"surfer",n:"Shalla-Bal",a:"Silver Surfer",k:"a",u:"MCU (Tierra-828)",f:"Los 4 Fantásticos: Primeros pasos (2025)",l:"Los 4 Fantásticos: Primeros pasos (2025)",c:"#c4cad4",fx:"cosmic",dm:"n",actor:"Julia Garner",
+ o:"Heraldo de Galactus.",p:"Reservada.",pw:"Poder cósmico.",w:"Dependencia.",g:"Tabla.",fam:["Shalla-Bal"],al:["reed"],en:["galactus"],tm:[],
+ h:"Aliada de los Cuatro.",ev:"De heraldo a aliada.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[9,10,10,7,6,2,6]},
+{id:"tony",n:"Anthony «Tony» Stark",a:"Iron Man",k:"h",u:"MCU",f:"Iron Man (2008)",l:"Vengadores: Endgame (2019)",c:"#d4a017",fx:"hud",dm:"x",actor:"Robert Downey Jr.",
+ o:"Genio multimillonario.",p:"Brillante.",pw:"Armadura.",w:"Ego.",g:"Armaduras.",fam:["Pepper","Morgan"],al:["steve"],en:["thanos"],tm:["avengers"],
+ h:"Muere. RDJ ahora es Doom.",ev:"De egoísta a sacrificio.",st:"Fallecido. Robert Downey Jr. regresa como Doom.",d:"Su legado.",s:[6,5,6,10,0,10,7]},
+{id:"natasha",n:"Natasha Romanoff",a:"Viuda Negra",k:"h",u:"MCU",f:"Iron Man 2 (2010)",l:"Viuda Negra (2021)",c:"#e04040",fx:"hud",dm:"x",actor:"Scarlett Johansson",
+ o:"Espía.",p:"Leal.",pw:"Espionaje.",w:"Humana.",g:"Armas.",fam:["Yelena"],al:["clint"],en:["Dreykov"],tm:["avengers"],
+ h:"Muere en Vormir.",ev:"De asesina a heroína.",st:"Fallecida.",d:"Legado en Yelena.",s:[4,6,5,8,0,5,10]},
+{id:"clint",n:"Clinton «Clint» Barton",a:"Ojo de Halcón",k:"h",u:"MCU",f:"Thor (2011)",l:"Ojo de Halcón (2021)",c:"#7a4ad0",fx:"hud",dm:"n",actor:"Jeremy Renner",
+ o:"Arquero.",p:"Cansado.",pw:"Puntería.",w:"Humano.",g:"Arco.",fam:["Laura"],al:["natasha"],en:["Kingpin"],tm:["avengers"],
+ h:"Se retira.",ev:"De agente a padre.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[4,5,5,6,0,5,8]},
+{id:"fury",n:"Nicholas «Nick» Fury",a:"Nick Fury",k:"h",u:"MCU",f:"Iron Man (2008)",l:"Invasión secreta (2023)",c:"#6a7080",fx:"hud",dm:"n",actor:"Samuel L. Jackson",
+ o:"Director de S.H.I.E.L.D.",p:"Pragmático.",pw:"Espionaje.",w:"Secretos.",g:"Armas.",fam:["—"],al:["carol"],en:["Gravik"],tm:["shield"],
+ h:"Funda la Iniciativa Vengadores.",ev:"De director a retirado.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[4,5,5,9,0,6,8]},
+{id:"xavier",n:"Charles Francis Xavier",a:"Profesor X",k:"h",u:"Fox / Tierra-838",f:"X-Men (2000)",l:"Doctor Strange en el multiverso de la locura (2022)",c:"#f0c030",fx:"hud",dm:"c",actor:"Patrick Stewart",
+ o:"Telépata.",p:"Sereno.",pw:"Telepatía.",w:"Humano.",g:"Cerebro.",fam:["Mystique"],al:["magneto"],en:["Magneto"],tm:["xmen"],
+ h:"Líder mutante.",ev:"De mentor a aliado.",st:"Confirmado; el tráiler abre en su escuela.",d:"Fox al MCU.",s:[2,2,3,10,7,5,2]},
+{id:"magneto",n:"Erik Lehnsherr",a:"Magneto",k:"a",u:"Fox",f:"X-Men (2000)",l:"X-Men: Apocalipsis (2016)",c:"#b02030",fx:"hud",dm:"c",actor:"Ian McKellen",
+ o:"Mutante magnético.",p:"Radical.",pw:"Magnetismo.",w:"Humano.",g:"Casco.",fam:["Mystique"],al:["xavier"],en:["Sentinels"],tm:["xmen"],
+ h:"Líder.",ev:"De villano a aliado.",st:"Confirmado.",d:"Fox al MCU.",s:[6,5,6,8,0,5,7]},
+{id:"cyclops",n:"Scott Summers",a:"Cíclope",k:"h",u:"Fox",f:"X-Men (2000)",l:"X-Men: Apocalipsis (2016)",c:"#d4a017",fx:"hud",dm:"c",actor:"James Marsden",
+ o:"Mutante.",p:"Disciplinado.",pw:"Rayos ópticos.",w:"Gafas.",g:"Gafas.",fam:["Jean"],al:["xavier"],en:["Magneto"],tm:["xmen"],
+ h:"Líder.",ev:"De líder a líder.",st:"Confirmado.",d:"Fox.",s:[3,4,4,7,0,3,8]},
+{id:"gambit",n:"Remy LeBeau",a:"Gambito",k:"a",u:"Fox / MCU",f:"X-Men Orígenes: Lobezno (2009)",l:"Deadpool y Lobezno (2024)",c:"#c040a0",fx:"hud",dm:"c",actor:"Channing Tatum",
+ o:"Ladrón de Nueva Orleans.",p:"Carismático.",pw:"Cartas.",w:"Humano.",g:"Bastón.",fam:["—"],al:["wolverine"],en:["Wolverine"],tm:["xmen"],
+ h:"Se une.",ev:"De ladrón a X-Man.",st:"Confirmado; el tráiler lo muestra frente a Shang-Chi.",d:"Fox.",s:[4,7,5,6,0,3,8]},
+{id:"nightcrawler",n:"Kurt Wagner",a:"Rondador Nocturno",k:"h",u:"Fox",f:"X-Men 2 (2003)",l:"X-Men: Apocalipsis (2016)",c:"#3050a0",fx:"portal",dm:"c",actor:"Alan Cumming",
+ o:"Mutante.",p:"Devoto.",pw:"Teletransporte.",w:"Aspecto.",g:"Ninguno.",fam:["Mystique"],al:["xavier"],en:["Magneto"],tm:["xmen"],
+ h:"Se une.",ev:"De circo a X-Man.",st:"Confirmado.",d:"Fox.",s:[4,9,5,5,0,2,8]},
+{id:"beast",n:"Henry «Hank» McCoy",a:"Bestia",k:"h",u:"Fox / MCU",f:"X-Men: La decisión final (2006)",l:"Las Marvels (2023)",c:"#3060c0",fx:"hud",dm:"c",actor:"Kelsey Grammer",
+ o:"Científico.",p:"Culto.",pw:"Fuerza.",w:"Aspecto.",g:"Ninguno.",fam:["—"],al:["xavier"],en:["Magneto"],tm:["xmen"],
+ h:"Aparece en Las Marvels.",ev:"De científico a miembro.",st:"Confirmado.",d:"Fox.",s:[8,7,7,9,0,8,6]},
+{id:"mystique",n:"Raven Darkhölme",a:"Mística",k:"a",u:"Fox",f:"X-Men (2000)",l:"X-Men: Días del futuro pasado (2014)",c:"#2060d0",fx:"hud",dm:"c",actor:"Rebecca Romijn",
+ o:"Mutante cambiaformas.",p:"Astuta.",pw:"Cambiaformas.",w:"Humana.",g:"Ninguno.",fam:["Xavier"],al:["magneto"],en:["Xavier"],tm:["xmen"],
+ h:"Espía.",ev:"De villana a aliada.",st:"Confirmada.",d:"Fox.",s:[4,7,5,8,0,3,8]},
+{id:"mbaku",n:"M'Baku",a:"Jabari",k:"h",u:"MCU",f:"Black Panther (2018)",l:"Wakanda Forever (2022)",c:"#70a050",fx:"hud",dm:"c",actor:"Winston Duke",
+ o:"Líder de la tribu Jabari.",p:"Franco.",pw:"Fuerza.",w:"Humano.",g:"Lanza.",fam:["Jabari"],al:["shuri"],en:["Killmonger"],tm:["wakanda"],
+ h:"Aliado de Shuri.",ev:"De rival a aliado.",st:"Confirmado.",d:"Wakanda.",s:[8,5,8,6,0,3,9]},
+{id:"ghost",n:"Ava Starr",a:"Ghost",k:"a",u:"MCU",f:"Ant-Man y la Avispa (2018)",l:"Thunderbolts* (2025)",c:"#c0c8d8",fx:"hud",dm:"c",actor:"Hannah John-Kamen",
+ o:"Hija de científico.",p:"Fría.",pw:"Intangibilidad.",w:"Dolor.",g:"Traje.",fam:["Elihas"],al:["yelena"],en:["Hank"],tm:["tboltsteam"],
+ h:"Redimida.",ev:"De villana a aliada.",st:"Confirmada.",d:"Nuevos Vengadores.",s:[4,7,5,7,0,6,7]},
+{id:"walker",n:"John Walker",a:"U.S. Agent",k:"a",u:"MCU",f:"Falcon y el Soldado de Invierno (2021)",l:"Thunderbolts* (2025)",c:"#2040a0",fx:"hud",dm:"c",actor:"Wyatt Russell",
+ o:"Soldado.",p:"Orgulloso.",pw:"Fuerza.",w:"Ego.",g:"Escudo.",fam:["Olivia"],al:["bucky"],en:["Sam"],tm:["tboltsteam"],
+ h:"Redención.",ev:"De villano a miembro.",st:"Confirmado.",d:"Nuevos Vengadores.",s:[7,5,7,5,0,3,8]},
+{id:"redguardian",n:"Alexei Shostakov",a:"Red Guardian",k:"a",u:"MCU",f:"Viuda Negra (2021)",l:"Thunderbolts* (2025)",c:"#c02020",fx:"hud",dm:"c",actor:"David Harbour",
+ o:"Supersoldado.",p:"Divertido.",pw:"Fuerza.",w:"Edad.",g:"Escudo.",fam:["Yelena"],al:["yelena"],en:["Dreykov"],tm:["tboltsteam"],
+ h:"Líder.",ev:"De héroe a padre.",st:"Confirmado.",d:"Nuevos Vengadores.",s:[7,4,7,4,0,2,7]},
+{id:"daredevil",n:"Matthew «Matt» Murdock",a:"Daredevil",k:"h",u:"MCU",f:"Daredevil (2015, Netflix)",l:"Daredevil: Born Again (2025)",c:"#c01818",fx:"hud",dm:"n",actor:"Charlie Cox",
+ o:"Abogado.",p:"Moral.",pw:"Sentidos.",w:"Humano.",g:"Bastones.",fam:["Karen"],al:["kingpin"],en:["kingpin"],tm:[],
+ h:"Enemigo de Fisk.",ev:"De justiciero a héroe.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[4,7,5,7,0,2,9]},
+{id:"ironheart",n:"Riri Williams",a:"Ironheart",k:"h",u:"MCU",f:"Wakanda Forever (2022)",l:"Ironheart (2025)",c:"#c01818",fx:"hud",dm:"n",actor:"Dominique Thorne",
+ o:"Genio.",p:"Inteligente.",pw:"Armadura.",w:"Humana.",g:"Armadura.",fam:["Natalie"],al:["tony"],en:["Capucha"],tm:[],
+ h:"Crea armadura.",ev:"De estudiante a heroína.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[4,5,5,9,0,10,4]},
+{id:"ross",n:"Thaddeus «Thunderbolt» Ross",a:"Hulk Rojo",k:"v",u:"MCU",f:"El Increíble Hulk (2008)",l:"Capitán América: Brave New World (2025)",c:"#d02020",fx:"hud",dm:"n",actor:"Harrison Ford",
+ o:"General.",p:"Obsesivo.",pw:"Fuerza.",w:"Ira.",g:"Ninguno.",fam:["Betty"],al:["—"],en:["sam"],tm:[],
+ h:"Presidente.",ev:"De general a presidente.",st:"No figura en el reparto confirmado.",d:"Sin confirmación.",s:[10,4,10,6,0,2,6]},
+{id:"thanos",n:"Thanos",a:"Thanos",k:"v",u:"MCU",f:"Los Vengadores (2012)",l:"Vengadores: Endgame (2019)",c:"#8a50d0",fx:"cosmic",dm:"x",actor:"Josh Brolin",
+ o:"Eterno de Titán.",p:"Calculador.",pw:"Fuerza.",w:"Arrogancia.",g:"Guantelete.",fam:["Gamora"],al:["Ebony Maw"],en:["steve"],tm:[],
+ h:"Chasquido.",ev:"De villano a villano.",st:"Muerto.",d:"Fin de saga.",s:[10,6,10,9,4,5,9],mo:"Equilibrio por borrado.",mv:"Ninguna."},
+{id:"kang",n:"Nathaniel Richards",a:"Kang",k:"v",u:"MCU",f:"Loki (2021)",l:"Quantumanía (2023)",c:"#6a3aa0",fx:"multiverse",dm:"x",actor:"Jonathan Majors",
+ o:"Viajero del tiempo.",p:"Calculador.",pw:"Tecnología.",w:"Ego.",g:"Armadura.",fam:["Reed (descendiente)"],al:["—"],en:["scott"],tm:[],
+ h:"Quien Permanece.",ev:"De variante a amenaza.",st:"Abandonado tras salir Majors.",d:"Sustituido por Doom.",s:[4,5,6,10,0,10,5],mo:"Conquistar el multiverso.",mv:"Variantes."},
+{id:"ultron",n:"Ultron",a:"Ultrón",k:"v",u:"MCU",f:"Vengadores: La era de Ultrón (2015)",l:"Vengadores: La era de Ultrón (2015)",c:"#a0a8b0",fx:"hud",dm:"x",actor:"James Spader",
+ o:"IA.",p:"Cruel.",pw:"Robot.",w:"Gema.",g:"Cuerpo.",fam:["Vision"],al:["—"],en:["tony"],tm:[],
+ h:"Destruye Sokovia.",ev:"De IA a amenaza.",st:"Destruido.",d:"Ninguna.",s:[8,6,8,9,0,10,6],mo:"Extinción.",mv:"What If."},
+{id:"hela",n:"Hela",a:"Hela",k:"v",u:"MCU",f:"Thor: Ragnarok (2017)",l:"Thor: Ragnarok (2017)",c:"#3a8a5a",fx:"hud",dm:"x",actor:"Cate Blanchett",
+ o:"Diosa de la Muerte.",p:"Cruel.",pw:"Fuerza.",w:"Asgard.",g:"Armas.",fam:["Odín"],al:["—"],en:["thor"],tm:[],
+ h:"Muere.",ev:"De villana.",st:"Muerta.",d:"Ninguna.",s:[9,6,9,6,8,2,9],mo:"Gobernar.",mv:"Ninguna."},
+{id:"dormammu",n:"Dormammu",a:"Dormammu",k:"v",u:"MCU",f:"Doctor Strange (2016)",l:"Doctor Strange (2016)",c:"#8a2ad0",fx:"portal",dm:"x",actor:"Benedict Cumberbatch",
+ o:"Dimensión Oscura.",p:"Hambriento.",pw:"Poder.",w:"Bucle.",g:"Ninguno.",fam:["Umar"],al:["—"],en:["strange"],tm:[],
+ h:"Derrotado.",ev:"De villano.",st:"Derrotado.",d:"Ninguna.",s:[10,5,10,7,10,2,5],mo:"Consumir.",mv:"Dimensión Oscura."},
+{id:"redskull",n:"Johann Schmidt",a:"Cráneo Rojo",k:"v",u:"MCU",f:"Capitán América: El primer vengador (2011)",l:"Vengadores: Infinity War (2018)",c:"#b01818",fx:"hud",dm:"x",actor:"Hugo Weaving",
+ o:"Líder de HYDRA.",p:"Fanático.",pw:"Suero.",w:"Cubo.",g:"Teseracto.",fam:["—"],al:["—"],en:["steve"],tm:["hydra"],
+ h:"Muere.",ev:"De líder a guardián.",st:"Guardián de Vormir.",d:"Ninguna.",s:[7,6,7,7,0,4,6],mo:"Dominar.",mv:"Ninguna."},
+{id:"goblin",n:"Norman Osborn",a:"Duende Verde",k:"v",u:"Sony",f:"Spider-Man (2002)",l:"Spider-Man: No Way Home (2021)",c:"#58a020",fx:"web",dm:"x",actor:"Willem Dafoe",
+ o:"Industrial.",p:"Doble.",pw:"Fuerza.",w:"Mente.",g:"Planeador.",fam:["Harry"],al:["—"],en:["peter"],tm:[],
+ h:"Aparece en NWH.",ev:"De villano.",st:"Muerto.",d:"Ninguna.",s:[7,6,7,8,0,8,6],mo:"Poder.",mv:"Spider-Verse."},
+{id:"kingpin",n:"Wilson Fisk",a:"Kingpin",k:"v",u:"MCU",f:"Daredevil (2015)",l:"Daredevil: Born Again (2025)",c:"#c8c8d0",fx:"hud",dm:"n",actor:"Vincent D'Onofrio",
+ o:"Criminal.",p:"Frío.",pw:"Fuerza.",w:"Orgullo.",g:"Bastón.",fam:["Vanessa"],al:["—"],en:["daredevil"],tm:[],
+ h:"Alcalde.",ev:"De criminal.",st:"Alcalde de Nueva York.",d:"Sin confirmación.",s:[8,3,8,7,0,3,8],mo:"Control de la ciudad.",mv:"Ninguna."},
+{id:"galactus",n:"Galan (cómics)",a:"Galactus",k:"v",u:"MCU (Tierra-828)",f:"Los 4 Fantásticos: Primeros pasos (2025)",l:"Los 4 Fantásticos: Primeros pasos (2025)",c:"#9a50d0",fx:"cosmic",dm:"n",actor:"Ralph Ineson",
+ o:"Devorador de mundos.",p:"Hambriento.",pw:"Poder cósmico.",w:"Hambre.",g:"Ninguno.",fam:["—"],al:["surfer"],en:["reed"],tm:[],
+ h:"Es desviado.",ev:"De amenaza a derrotado.",st:"Desviado.",d:"Sin confirmación.",s:[10,8,10,10,10,4,3],mo:"Alimentarse.",mv:"Tierra-828."}
+];
+/* ===== EQUIPOS ===== */
+const T=[
+{id:"avengers",n:"Los Vengadores",c:"#e62429",fx:"lightning",kind:"Equipo",ms:["steve","tony","thor","hulk","natasha","clint","sam","bucky","wanda","vision","scott"],
+ h:"Reunidos por Nick Fury en 2012 para frenar a Loki. Se fracturan con los Acuerdos de Sokovia (2016), pierden la mitad en el Chasquido (2018) y lo revierten en Endgame (2019).",
+ go:"Proteger la Tierra de amenazas que ningún ejército puede detener.",cf:"Loki, Ultrón, Thanos; divisiones internas por los Acuerdos de Sokovia.",st:"Tras Endgame no hay una formación oficial hasta que los Nuevos Vengadores (Thunderbolts*) se presentan como tales. Doomsday reúne a miembros de varias generaciones."},
+{id:"tboltsteam",n:"Thunderbolts / Nuevos Vengadores",c:"#f2b84b",fx:"hud",kind:"Equipo",ms:["yelena","bucky","redguardian","ghost","walker","sentry"],
+ h:"Surge en Thunderbolts* (2025) cuando Valentina Allegra de Fontaine reúne a antiguos operativos. Al final, el grupo se presenta ante el público como los Nuevos Vengadores.",
+ go:"Dejar atrás su pasado como armas del gobierno y servir como héroes.",cf:"Valentina Allegra de Fontaine; el Vacío.",st:"En Doomsday están confirmados Yelena, Bucky, Red Guardian, Ghost y Walker."},
+{id:"ff",n:"Los 4 Fantásticos",c:"#2f6edb",fx:"hud",kind:"Equipo",ms:["reed","sue","johnny","ben"],
+ h:"En el MCU, la Primera Familia debuta en la Tierra-828 con Los 4 Fantásticos: Primeros pasos (2025).",
+ go:"Explorar lo desconocido, proteger a su familia.",cf:"Galactus y, desde la escena postcréditos, Doom.",st:"Los cuatro están confirmados en Doomsday; el tráiler los sitúa junto a los demás grupos."},
+{id:"xmen",n:"X-Men",c:"#f0c030",fx:"hud",kind:"Equipo",ms:["xavier","magneto","cyclops","nightcrawler","beast","mystique","gambit"],
+ h:"Mutantes de la saga Fox; entran en el MCU tras Deadpool y Lobezno y vuelven en Doomsday.",
+ go:"Convivir con los humanos.",cf:"Magneto y humanos hostiles.",st:"Los actores de Fox están confirmados en Doomsday; el tráiler abre en la escuela de Xavier."},
+{id:"guardians",n:"Guardianes de la Galaxia",c:"#ff5a3a",fx:"cosmic",kind:"Equipo",ms:[],h:"Formado en 2014; disuelto tras Vol. 3.",go:"Proteger la galaxia.",cf:"Ronan, Ego, Alto Evolucionador.",st:"Retirados; no figuran en el reparto confirmado."},
+{id:"illuminati",n:"Illuminati (Tierra-838)",c:"#8a6ad0",fx:"multiverse",kind:"Equipo",ms:["xavier","strange"],h:"Grupo de la Tierra-838 que aparece en Doctor Strange en el multiverso de la locura y es eliminado por Wanda.",go:"Prevenir amenazas al multiverso.",cf:"Wanda.",st:"Eliminados."},
+{id:"tva",n:"TVA (Autoridad de Variación Temporal)",c:"#e8803a",fx:"portal",kind:"Organización",ms:["loki"],h:"Organización fuera del tiempo que protegía la Línea Sagrada hasta la muerte de Quien Permanece.",go:"Preservar la Línea Sagrada.",cf:"Variantes.",st:"Cambiada tras Loki T2."},
+{id:"hydra",n:"HYDRA",c:"#a01818",fx:"hud",kind:"Organización",ms:["redskull"],h:"Rama científica nazi de la que Cráneo Rojo hizo una organización.",go:"Dominio global.",cf:"Steve, S.H.I.E.L.D.",st:"Disminuida."},
+{id:"shield",n:"S.H.I.E.L.D.",c:"#4a6a8a",fx:"hud",kind:"Organización",ms:["fury"],h:"Agencia de inteligencia fundada por Peggy Carter y Howard Stark.",go:"Proteger el mundo.",cf:"HYDRA.",st:"Disuelta."},
+{id:"wakanda",n:"Wakanda",c:"#7a50c0",fx:"hud",kind:"Nación",ms:["tchalla","shuri","mbaku"],h:"Nación africana avanzada gracias al vibranium.",go:"Proteger sus recursos.",cf:"Killmonger, Namor.",st:"Con Shuri como Pantera Negra."},
+{id:"eternals",n:"Los Eternals",c:"#e0b050",fx:"cosmic",kind:"Equipo",ms:[],h:"Seres enviados por Arishem a proteger la Tierra.",go:"Preparar la Emergencia.",cf:"Desviantes.",st:"Dispersos."}
+];
+/* ===== OBJETOS ===== t: stone/weapon/armor/tech/magic/cosmic */
+const O=[
+{id:"gauntlet",n:"Guantelete del Infinito",t:"cosmic",c:"#e8b030",or:"Forjado por Eitri en Nidavellir para Thanos.",pw:"Canaliza el poder de las seis Gemas.",ow:"Thanos, Hulk, Iron Man.",rv:"Con él se produjo el Chasquido."},
+{id:"stones",n:"Gemas del Infinito",t:"stone",c:"#7a50d0",or:"Restos de singularidades previas al Big Bang.",pw:"Espacio, Realidad, Poder, Alma, Mente y Tiempo.",ow:"Varios.",rv:"Clave de la Saga del Infinito."},
+{id:"mjolnir",n:"Mjolnir",t:"weapon",c:"#4aa8ff",or:"Forjado en Nidavellir.",pw:"Control de los rayos.",ow:"Thor, Steve Rogers, Jane Foster.",rv:"Steve lo alza en el tráiler de Doomsday."},
+{id:"stormbreaker",n:"Stormbreaker",t:"weapon",c:"#4a90ff",or:"Forjado por Eitri.",pw:"Convoca el Bifrost.",ow:"Thor.",rv:"El tráiler muestra a Doom deteniendo su golpe."},
+{id:"odinforce",n:"Odinforce",t:"magic",c:"#e8c870",or:"Poder de los reyes de Asgard.",pw:"Energía divina.",ow:"Odín.",rv:"Pendiente."},
+{id:"shield",n:"Escudo del Capitán América",t:"weapon",c:"#4a7bd0",or:"Vibranium.",pw:"Absorbe impactos.",ow:"Steve, Sam.",rv:"Símbolo."},
+{id:"agamotto",n:"Ojo de Agamotto",t:"magic",c:"#38c070",or:"Artefacto de Kamar-Taj.",pw:"Controla el tiempo.",ow:"Strange.",rv:"Gema del Tiempo."},
+{id:"tenrings",n:"Diez Anillos",t:"weapon",c:"#e8b030",or:"Wenwu.",pw:"Energía.",ow:"Wenwu, Shang-Chi.",rv:"Shang-Chi."},
+{id:"ironarmor",n:"Armaduras de Iron Man",t:"armor",c:"#d4a017",or:"Tony.",pw:"Tecnología.",ow:"Tony.",rv:"Legado."},
+{id:"vibranium",n:"Tecnología de Wakanda",t:"tech",c:"#7a50c0",or:"Vibranium.",pw:"Tecnología.",ow:"Wakanda.",rv:"Shuri."},
+{id:"doomtech",n:"Tecnología de Doom",t:"tech",c:"#38e08c",or:"Cómics: armadura y Doombots.",pw:"Armadura, magia y ciencia.",ow:"Victor von Doom.",rv:"El tráiler muestra su armadura."},
+{id:"darkhold",n:"Darkhold",t:"magic",c:"#6a2a8a",or:"Libro de Chthon.",pw:"Magia oscura.",ow:"Wanda.",rv:"Wanda."},
+{id:"tesseract",n:"Teseracto",t:"stone",c:"#4aa8ff",or:"Gema del Espacio.",pw:"Portales.",ow:"Varios.",rv:"Vengadores."},
+{id:"ebony",n:"Espada de Ébano",t:"magic",c:"#2a2a3a",or:"Maldita.",pw:"Maldición.",ow:"Dane Whitman.",rv:"Eternals."}
+];
+/* ===== MULTIVERSO ===== */
+const MV=[
+{id:"multi",n:"El multiverso",x:"Conjunto de realidades coexistentes. En el MCU se hace visible en Loki (2021), No Way Home y Doctor Strange en el multiverso de la locura."},
+{id:"lines",n:"Líneas temporales",x:"Una línea temporal es una secuencia de sucesos. En Loki, la TVA protege una «Línea Sagrada» y poda las ramas que se desvían de ella."},
+{id:"inc",n:"Incursiones",x:"Concepto de los cómics (Jonathan Hickman): choque de dos Tierras de universos distintos que destruye ambas. Todavía no hay una definición oficial en pantalla; se espera que sea relevante en Secret Wars (especulación)."},
+{id:"var",n:"Variantes",x:"Una variante es otra versión de una persona nacida de una bifurcación de la línea temporal. Ejemplos: Loki de 2012, Sylvie y los Spider-Man de No Way Home."},
+{id:"tva",n:"La TVA",x:"Organización que vigilaba la Línea Sagrada. Tras la muerte de Quien Permanece, el multiverso se ramificó libremente."},
+{id:"void",n:"El Vacío",x:"Lugar al final del tiempo donde la TVA enviaba lo podado. Aparece en Loki y en Deadpool y Lobezno. No confundir con el Vacío de Bob en Thunderbolts*."},
+{id:"quantum",n:"Dimensión cuántica",x:"Plano subatómico donde el tiempo se comporta distinto. Se usa en Ant-Man y en Endgame; Kang gobierna una zona en Quantumanía."},
+{id:"e616",n:"Tierra-616",x:"En los cómics, la Tierra principal. En el MCU, Strange la nombra como su Tierra en Multiverso de la locura. Marvel lista al MCU como Tierra-199999 en su catálogo; ambas designaciones coexisten."},
+{id:"e838",n:"Tierra-838",x:"Mundo de los Illuminati de Multiverso de la locura. Reed Richards (John Krasinski) y Xavier (Patrick Stewart) pertenecían a él."},
+{id:"coll",n:"Colisión de universos",x:"No Way Home muestra que, al romperse las barreras, personajes de otros universos llegan al MCU. Los cómics ofrecen las incursiones."},
+{id:"time",n:"Viaje en el tiempo",x:"Endgame propone que cambiar el pasado crea una realidad alterna; Loki ofrece otro sistema. Ambas ideas coexisten."},
+{id:"loki",n:"Loki y el multiverso",x:"Loki T2 termina con él sosteniendo el multiverso como Dios de las Historias."},
+{id:"nwh",n:"Consecuencias de No Way Home y Multiverso de la locura",x:"NWH deja a Peter solo; Multiverso de la locura muestra el riesgo de las Gemas y del Darkhold, y presenta la Tierra-838."}
+];
+/* ===== TEORÍAS: lb c=confirmado t=teoría s=especulación ===== */
+const TH=[
+{id:"t1",ti:"Steve Rogers regresa",lb:"c",tp:"Doomsday",x:"El tráiler muestra a Steve Rogers (Chris Evans) alzando a Mjolnir en reencuentro con Thor. Marvel lo hizo oficial; cómo regresó no está explicado."},
+{id:"t2",ti:"Robert Downey Jr. es Doom",lb:"c",tp:"Doomsday",x:"Anunciado en la Comic-Con de San Diego de 2024."},
+{id:"t3",ti:"Los X-Men de Fox están en Doomsday",lb:"c",tp:"Doomsday",x:"Confirmados por Marvel Studios y visibles en el tráiler, que abre en la escuela de Xavier."},
+{id:"t4",ti:"Fecha de estreno",lb:"c",tp:"Doomsday",x:"18 de diciembre de 2026; Secret Wars, el 17 de diciembre de 2027."},
+{id:"t5",ti:"Heroes de tres universos",lb:"c",tp:"Doomsday",x:"La sinopsis oficial habla de héroes de tres universos distintos en una «trayectoria de colisión»."},
+{id:"t6",ti:"Loki mueve los hilos",lb:"t",tp:"Doomsday",x:"Loki aparece cerca de Steve en el tráiler; una teoría es que él devuelve a Steve."},
+{id:"t7",ti:"Incursiones",lb:"t",tp:"Secret Wars",x:"Los cómics usan incursiones; algunos fans esperan que sean la base de Doomsday."},
+{id:"t8",ti:"Sentry",lb:"s",tp:"Doomsday",x:"Sentry no figura en el reparto confirmado; cualquier papel es especulación."},
+{id:"t9",ti:"Franklin Richards",lb:"s",tp:"Secret Wars",x:"Franklin Richards, hijo de Reed y Sue, podría tener un papel (cómics: gran poder)."},
+{id:"t10",ti:"Battleworld",lb:"s",tp:"Secret Wars",x:"En los cómics (2015) Doom forma Battleworld. No hay confirmación para el cine."},
+{id:"t11",ti:"Alianza Doom–Strange",lb:"s",tp:"Alianzas",x:"Posibles pactos de Doom con magos."},
+{id:"t12",ti:"Thor vs Doom",lb:"c",tp:"Enfrentamientos",x:"Visible en el tráiler: Doom detiene Stormbreaker."},
+{id:"t13",ti:"Gambit contra Shang-Chi",lb:"c",tp:"Enfrentamientos",x:"Visible en el tráiler."},
+{id:"t14",ti:"Easter egg: nave de los 4 Fantásticos en Thunderbolts*",lb:"c",tp:"Conexiones",x:"La postcréditos de Thunderbolts* enlaza con Los 4 Fantásticos."},
+{id:"t15",ti:"Doom en Los 4 Fantásticos: Primeros pasos",lb:"c",tp:"Conexiones",x:"Aparece en la escena postcréditos."}
+];
+/* ===== NOVEDADES ===== */
+const NEWS=[
+{d:"2026-11-06",x:"Disney confirma que Secret Wars mantiene su fecha del 17 de diciembre de 2027 (GamesRadar)."},
+{d:"2026-07-20",x:"Marvel Studios publica el primer tráiler oficial de Doomsday: primer vistazo extendido a Doom y regreso de Steve Rogers."},
+{d:"2026-04",x:"Primer tráiler mostrado en CinemaCon 2026 solo a los asistentes."},
+{d:"2025-12",x:"Marvel empieza una serie de teasers: Thor, X-Men, Wakanda y los 4 Fantásticos."},
+{d:"2025-03-26",x:"Marvel anuncia el reparto y el inicio de producción de Doomsday."},
+{d:"2024-07",x:"Comic-Con de San Diego: Robert Downey Jr. es Doctor Doom; los Russo dirigen."}
+];
+/* ===== DOOM EXTRA ===== */
+const DOOM=[
+["Origen en los cómics","Creado por Stan Lee y Jack Kirby en Fantastic Four #5 (1961)."],
+["Historia de Victor von Doom","Hijo de una hechicera gitana, desarrolla un genio científico. Una explosión en la universidad lo desfigura; viaja al Tíbet, forja su armadura y se convierte en gobernante de Latveria."],
+["Latveria","Pequeño país ficticio de Europa del Este en los cómics, gobernado por Doom con puño de hierro. Las fuentes consultadas no detallan cómo se presentará en el MCU."],
+["Inteligencia y ciencia","Uno de los mayores genios de Marvel; construye robots, máquinas del tiempo y armaduras."],
+["Magia","Aprendió hechicería de su madre y en el Tíbet; en los cómics combina ciencia y magia."],
+["Armadura","Acero con armas, escudos y vuelo."],
+["Poderes","Genio, magia, tecnología y control político."],
+["Variantes","Doombots, Doom 2099, Iron Man Doom (Infamous Iron Man, 2016), Doom cinematográfico de 2005 y 2015."],
+["Relación con Reed","Compañeros universitarios; Doom culpa a Reed del accidente. Es la gran rivalidad de los 4 Fantásticos."],
+["Versiones más poderosas","God Emperor Doom (Secret Wars, 2015): Doom reconstruye lo que queda del multiverso."],
+["Hazañas","Roba el Poder Cósmico del Silver Surfer (años 60) y arrebata el poder del Beyonder en Secret Wars de 1984."],
+["Cómics vs MCU","En los cómics, Latveria y la cicatriz son centrales. En el MCU, Doom es Victor von Doom, con Robert Downey Jr., y su papel se limita de momento a la postcréditos de FF y al tráiler."],
+["Lo oficial sobre Doomsday","Doom es el villano; el tráiler lo muestra deteniendo a Thor; la trama completa no es pública."]
+];
+/* ===== CRONOLOGÍA: eventos ===== */
+const EV=[
+{id:"e1",t:"Guerra de Asgard contra los Gigantes de Hielo",cl:"Siglo X",cr:965,x:"Odín derrota a Laufey y se lleva el Cofre de los Antiguos Inviernos."},
+{id:"e2",t:"Steve Rogers cae al Ártico",cl:"1945",cr:1945,x:"Steve queda congelado hasta 2012."},
+{id:"e3",t:"Batalla de Nueva York",cl:"2012",cr:2012.1,x:"Los Vengadores derrotan a los Chitauri."},
+{id:"e4",t:"Acuerdos de Sokovia",cl:"2016",cr:2016.05,x:"Dividen a los Vengadores."},
+{id:"e5",t:"El Chasquido",cl:"2018",cr:2018.6,x:"Thanos borra al 50 % de la vida."},
+{id:"e6",t:"Viaje en el tiempo de Endgame",cl:"2023",cr:2018.95,x:"Los Vengadores recuperan las Gemas."},
+{id:"e7",t:"Ruptura de la Línea Sagrada",cl:"Fuera del tiempo",cr:2019.58,x:"Muerte de Quien Permanece."},
+{id:"e8",t:"Colisión del multiverso de No Way Home",cl:"2024",cr:2024.96,x:"El hechizo de Strange rompe el multiverso."},
+{id:"e9",t:"Doomsday",cl:"2026",cr:2027.9,x:"Próximo gran evento: estreno el 18 de diciembre de 2026."}
+];
+/* ===== UTIL ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const store={get(k,d){try{const v=localStorage.getItem("ma_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ma_"+k,JSON.stringify(v))}catch(e){}}};
+const CH=Object.fromEntries(C.map(x=>[x.id,x])),PR=Object.fromEntries(P.map(x=>[x.id,x])),TM=Object.fromEntries(T.map(x=>[x.id,x])),OB=Object.fromEntries(O.map(x=>[x.id,x]));
+const meh=v=>!v||(Array.isArray(v)&&!v.length)||/^(—|Ninguno\.?|Ninguna\.?|Menor\.?|Sin confirmación\.?|Humano\.?|Humana\.?|Pendiente\.?)$/i.test(String(v).trim());
+const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
+const state={calm:store.get("calm",false)||mq.matches,snd:store.get("snd",false),seen:store.get("seen",{}),cmp:store.get("cmp",["doom","thor","reed"]),tl:"cr",f:{c:{q:"",team:"",uni:"",dm:""},p:{q:"",sg:"",ty:"",u:"",tier:""},o:{t:""},th:{lb:"",tp:""},q:""}};
+const DATE=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"long",year:"numeric"});
+const fdate=s=>{const p=s.split("-");return p.length===3?DATE.format(new Date(+p[0],+p[1]-1,+p[2])):p[1]?["","ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+p[1]]+" "+p[0]:p[0]};
+const LB={c:["Confirmado","t-c"],t:["Teoría","t-t"],s:["Especulación","t-s"]};
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const lk=x=>CH[x]?`<a href="#c-${x}">${esc(CH[x].a)}</a>`:PR[x]?`<a href="#f-${x}">${esc(PR[x].t)}</a>`:TM[x]?`<a href="#t-${x}">${esc(TM[x].n)}</a>`:esc(x);
+const lks=a=>(a||[]).filter(x=>!meh(x)).map(lk).join(", ");
+const apps=id=>P.filter(p=>p.ch.includes(id));
+/* ===== ARTE PROCEDURAL ===== */
+function art(key,title,color,sub,mono){
+  const h=hash(key),a=(h%60)-30,id="g"+h;
+  const words=String(title).toUpperCase().split(" ");let lines=[],cur="";
+  for(const w of words){if(cur&&(cur+" "+w).length>12){lines.push(cur);cur=w}else cur=(cur?cur+" ":"")+w}
+  if(cur)lines.push(cur);lines=lines.slice(0,4);
+  const mx=Math.max(...lines.map(l=>l.length)),fs=Math.min(mono?30:46,Math.floor(255/(mx*.47)));
+  const ini=words.filter(w=>/[A-ZÁÉÍÓÚÑ]/.test(w[0])).slice(0,2).map(w=>w[0]).join("");
+  const y0=mono?320:300-(lines.length-1)*fs*.5;
+  return `<svg viewBox="0 0 300 400" role="img" aria-label="${esc(title)}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".95"/><stop offset=".55" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="#07080b"/></linearGradient><radialGradient id="${id}r" cx=".5" cy=".38" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="300" height="400" fill="#07080b"/><rect width="300" height="400" fill="url(#${id})"/><path d="M-20 ${150+a} L320 ${60+a*2} L320 ${120+a*2} L-20 ${210+a}Z" fill="#000" opacity=".28"/><path d="M-20 ${70+a} L320 ${-10+a} L320 ${10+a} L-20 ${90+a}Z" fill="#fff" opacity=".07"/><circle cx="${110+(h%90)}" cy="${120+(h%40)}" r="${70+(h%30)}" fill="url(#${id}r)"/><g stroke="#fff" stroke-opacity=".07">${[...Array(7)].map((_,i)=>`<line x1="${i*50}" y1="0" x2="${i*50-60}" y2="400"/>`).join("")}</g>${mono?`<text x="150" y="215" text-anchor="middle" font-size="150" style="font-family:var(--f-d);font-weight:800" fill="#fff" fill-opacity=".92">${esc(ini)}</text>`:""}<rect x="0" y="${mono?288:y0-fs-14}" width="300" height="${mono?112:400}" fill="#07080b" fill-opacity=".55"/>${lines.map((l,i)=>`<text x="18" y="${y0+i*fs*1.02}" font-size="${fs}" style="font-family:var(--f-d);font-weight:800;letter-spacing:.02em" fill="#fff">${esc(l)}</text>`).join("")}<text x="18" y="${mono?372:30}" font-size="11" style="font-family:var(--f-m);letter-spacing:.14em" fill="#fff" fill-opacity=".75">${esc((sub||"").toUpperCase())}</text><text x="282" y="388" text-anchor="end" font-size="8" style="font-family:var(--f-m);letter-spacing:.2em" fill="#fff" fill-opacity=".4">MARVEL ARCHIVE</text><rect x="1" y="1" width="298" height="398" fill="none" stroke="#fff" stroke-opacity=".12"/></svg>`;
+}
+const sagaColor={I:"#c2323a",X:"#1f9d72",N:"#b8892b"};
+const artC=c=>art("c"+c.id,c.a,c.c,c.u,true);
+const artP=p=>art("p"+p.id,p.t,p.id==="doomsday"?"#2fc77a":sagaColor[p.sg],(p.dt||"").slice(0,4)+(p.ty==="s"?" · SERIE":""),false);
+const artT=t=>art("t"+t.id,t.n,t.c,t.kind,true);
+const artO=o=>art("o"+o.id,o.n,o.c,o.t,false);
+const isSeen=id=>!!state.seen[id];
+/* ===== CARDS ===== */
+const cardC=c=>`<a class="card tilt" href="#c-${c.id}"><div class="im">${artC(c)}</div><div class="bd"><h3>${esc(c.a)}</h3><div class="m">${c.k==="v"?"Villano":c.k==="a"?"Antihéroe":"Héroe"} · ${esc(c.u)}</div></div></a>`;
+const cardP=p=>`<a class="card tilt ${isSeen(p.id)?"seen":""}" data-seen="${p.id}" href="#f-${p.id}"><span class="seen-dot">✓</span><div class="im">${artP(p)}</div><div class="bd"><h3>${esc(p.t)}</h3><div class="m">${fdate(p.dt)} · ${p.ty==="s"?"Serie":"Película"}</div></div></a>`;
+const cardT=t=>`<a class="card tilt" href="#t-${t.id}"><div class="im">${artT(t)}</div><div class="bd"><h3>${esc(t.n)}</h3><div class="m">${esc(t.kind)}</div></div></a>`;
+const cardO=o=>`<a class="card tilt" href="#o-${o.id}"><div class="im">${artO(o)}</div><div class="bd"><h3>${esc(o.n)}</h3><div class="m">${esc(o.t)}</div></div></a>`;
+const fld=(k,v)=>meh(v)?"":`<div class="fld"><dt>${k}</dt><dd>${v}</dd></div>`;
+const bars=s=>["Fuerza","Velocidad","Resistencia","Inteligencia","Magia","Tecnología","Combate"].map((n,i)=>`<div class="brow"><span>${n}</span><i><b style="--w:${s[i]*10}%"></b></i><span>${s[i]}</span></div>`).join("");
+const head=(eb,t,l)=>`<div class="enter"><div class="eyebrow">${eb}</div><h1 class="h1" style="font-size:clamp(40px,7vw,76px)">${t}</h1>${l?`<p class="lead" style="margin-top:12px">${l}</p>`:""}</div>`;
+const crumb=a=>`<div class="crumb"><a href="#home">Archivo</a> / ${a}</div>`;
+const sel=(id,opts,val)=>`<select id="${id}" aria-label="${id}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===val?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
+/* ===== PÁGINAS ===== */
+function pHome(){
+  const feat=["doom","thor","steve","loki","reed","yelena","shuri","sam"].map(i=>CH[i]);
+  const must=P.filter(p=>p.tier===1&&p.id!=="doomsday");
+  const seen=P.filter(p=>p.tier<3&&p.id!=="doomsday"&&p.id!=="secretwars"&&p.u!=="F");
+  const tiles=[["personajes","Personajes",C.length+" fichas con poderes, historia y papel en Doomsday"],["villanos","Villanos","Thanos, Kang, Galactus y los demás"],["peliculas","Películas y series",P.length+" títulos con sinopsis y conexiones"],["timeline","Cronología","Orden cronológico o de estreno"],["multiverso","Multiverso","TVA, Vacío, variantes y diagramas"],["equipos","Equipos",T.length+" equipos y organizaciones"],["objetos","Objetos",O.length+" armas y artefactos"],["comparador","Comparador","Compara hasta 4 personajes"],["teorias","Teorías y secretos","Confirmado, teoría o especulación"],["secretwars","Secret Wars","El cierre de la saga (17 dic 2027)"]];
+  return `<section class="hero"><canvas id="hc"></canvas><div class="enter"><div class="sub">EVERYTHING YOU NEED BEFORE DOOMSDAY</div><h1 class="title">MARVEL <em>ARCHIVE</em></h1><p class="lead" style="margin-top:14px">Un archivo para entender el MCU desde cero y llegar a Avengers: Doomsday sabiendo qué es oficial, qué es teoría y qué es solo un rumor.</p>
+  <div class="dd"><div class="dd-main pulse"><div class="mono" style="font-size:11px;letter-spacing:.2em;color:var(--doom)">EXPEDIENTE PRINCIPAL · PRIORIDAD MÁXIMA</div><h2>Avengers: Doomsday</h2><p style="color:var(--steel)">En cines el 18 de diciembre de 2026. Dirigen Anthony y Joe Russo. Robert Downey Jr. es Victor von Doom.</p><div class="cd" id="cd" aria-live="off"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn doom" href="#road">Road to Doomsday</a><a class="btn g" href="#c-doom">Expediente Doom</a></div></div>
+  <div><div class="eyebrow">Últimas novedades oficiales</div><ul class="news">${NEWS.slice(0,5).map(n=>`<li><time>${fdate(n.d)}</time><p>${esc(n.x)}</p></li>`).join("")}</ul></div></div></div></section>
+  <section class="sec"><div class="sec-h"><h2 class="h2">Acceso al archivo</h2></div><div class="grid w">${tiles.map((t,i)=>`<a class="tile ${t[0]==="secretwars"?"d":""}" href="#${t[0]}"><span class="n">ARCHIVO ${String(i+1).padStart(2,"0")}</span><div><h3>${t[1]}</h3><p>${t[2]}</p></div></a>`).join("")}</div></section>
+  <section class="sec"><div class="sec-h"><h2 class="h2">Road to Doomsday</h2><a class="link" href="#road">Ver guía completa →</a></div><div class="box"><p>Tu progreso en la ruta recomendada (imprescindibles y muy recomendables del MCU):</p><div class="prog"><b id="hp" style="--w:0%"></b></div><p class="mono" style="font-size:12px;color:var(--mute);margin-top:8px" id="hpt"></p></div></section>
+  <section class="sec"><div class="sec-h"><h2 class="h2">Personajes fundamentales</h2><a class="link" href="#personajes">Todos →</a></div><div class="grid">${feat.map(cardC).join("")}</div></section>
+  <section class="sec"><div class="sec-h"><h2 class="h2">Películas imprescindibles</h2><a class="link" href="#peliculas">Todas →</a></div><div class="grid">${must.map(cardP).join("")}</div></section>
+  <section class="sec"><div class="sec-h"><h2 class="h2">Secretos y teorías</h2><a class="link" href="#teorias">Ver todas →</a></div><div class="grid w">${TH.slice(0,6).map(th=>`<div class="box"><span class="stamp ${LB[th.lb][1]}">${LB[th.lb][0]}</span><h3 class="h3" style="margin-top:10px">${esc(th.ti)}</h3><p style="color:var(--mute);margin:0">${esc(th.x)}</p></div>`).join("")}</div></section>`;
+}
+function filterChars(v){const f=state.f.c,q=norm(f.q);return C.filter(c=>c.k===v||v==="all"&&true).filter(c=>(!q||norm(c.n+" "+c.a+" "+c.u).includes(q))&&(!f.team||c.tm.includes(f.team))&&(!f.uni||norm(c.u).includes(f.uni))&&(!f.dm||c.dm===f.dm))}
+function pChars(vil){
+  const f=state.f.c;const list=C.filter(c=>vil?c.k==="v":c.k!=="v");
+  const teams=[["","Equipo (todos)"],...T.filter(t=>list.some(c=>c.tm.includes(t.id))).map(t=>[t.id,t.n])];
+  return crumb(vil?"Villanos":"Personajes")+head(vil?"Archivo de villanos":"Archivo de personajes","",null).replace("<h1 class=\"h1\" style=\"font-size:clamp(40px,7vw,76px)\"></h1>",`<h1 class="h1" style="font-size:clamp(40px,7vw,76px)">${vil?"Villanos":"Personajes"}</h1>`)+`<p class="lead">${vil?"Motivaciones, poder y relación con el multiverso. Doom tiene expediente propio.":"Cada ficha indica su papel en Doomsday y si su actor está en el reparto confirmado."}</p><div class="bar" style="margin-top:22px"><input type="search" id="fq" placeholder="Filtrar por nombre…" value="${esc(f.q)}" aria-label="Filtrar">${sel("ft",teams,f.team)}${sel("fu",[["","Universo (todos)"],["mcu","MCU"],["fox","Fox"],["sony","Sony"],["cómics","Cómics"]],f.uni)}${sel("fd",[["","Doomsday (todos)"],["c","Confirmados en el reparto"],["n","No confirmados"]],f.dm)}<span class="count" id="cnt"></span></div><div class="grid" id="res"></div>`;
+}
+function resChars(vil){const f=state.f.c,q=norm(f.q);const l=C.filter(c=>(vil?c.k==="v":c.k!=="v")&&(!q||norm(c.n+" "+c.a+" "+c.u).includes(q))&&(!f.team||c.tm.includes(f.team))&&(!f.uni||norm(c.u).includes(f.uni))&&(!f.dm||c.dm===f.dm));$("#cnt").textContent=l.length+" fichas";$("#res").innerHTML=l.length?l.map(cardC).join(""):`<div class="empty">Ninguna ficha coincide con esos filtros.</div>`}
+const DMT={c:"Confirmado en el reparto anunciado por Marvel Studios",n:"No figura en el reparto confirmado a 26 nov 2026",x:"Sin papel posible o personaje fallecido; no aplica"};
+function pChar(id){
+  const c=CH[id];if(!c)return p404();const doom=id==="doom";
+  const ap=apps(id),rel=[...new Set([...(c.al||[]),...(c.en||[])])].filter(x=>CH[x]&&x!==id).slice(0,6);
+  return crumb(`<a href="#${c.k==="v"?"villanos":"personajes"}">${c.k==="v"?"Villanos":"Personajes"}</a> / ${esc(c.a)}`)+`<div class="sheet enter"><div><div class="art">${artC(c)}</div><p class="note">Ilustración de archivo original; no es una imagen oficial.</p></div><div><div class="eyebrow">${doom?"EXPEDIENTE ESPECIAL · NIVEL 7":(c.k==="v"?"VILLANO":c.k==="a"?"ANTIHÉROE":"HÉROE")} · ${esc(c.u)}</div><h1 class="h1" style="font-size:clamp(44px,7vw,84px);${doom?"color:var(--doom)":""}">${esc(c.a)}</h1><p class="lead">${esc(c.n)}${c.actor?` · interpretado por ${esc(c.actor)}`:""}</p><div class="tags" style="margin:12px 0"><span class="stamp ${c.dm==="c"?"t-c":c.dm==="n"?"t-t":"t-x"}">${esc(DMT[c.dm])}</span></div>
+  <dl class="fields">${fld("Importancia para Doomsday",esc(c.d))}${fld("Estado actual",esc(c.st))}${fld("Nombre real",esc(c.n))}${fld("Primera aparición",esc(c.f))}${fld("Última aparición",esc(c.l))}${fld("Origen",esc(c.o))}${fld("Historia",esc(c.h))}${fld("Personalidad",esc(c.p))}${fld("Poderes y habilidades",esc(c.pw))}${fld("Valoración editorial",`<div class="bars">${bars(c.s)}</div><p class="note">Puntuaciones editoriales de este archivo, no datos oficiales de Marvel.</p>`)}${fld("Debilidades",esc(c.w))}${fld("Armas y equipo",esc(c.g))}${fld("Familia",esc((c.fam||[]).filter(x=>!meh(x)).join(" · ")))}${fld("Aliados",lks(c.al))}${fld("Enemigos",lks(c.en))}${fld("Equipos",lks(c.tm))}${c.mo?fld("Motivación",esc(c.mo)):""}${c.mv?fld("Multiverso",esc(c.mv)):""}${fld("Evolución",esc(c.ev))}${fld("Apariciones registradas",ap.length?`<div class="tags">${ap.map(p=>`<a class="tag" href="#f-${p.id}">${esc(p.t)}</a>`).join("")}</div>`:"")}</dl>
+  ${doom?`<h2 class="h2" style="margin-top:34px;color:var(--doom)">Dossier Doctor Doom</h2><div class="box doom"><dl class="fields" style="border:0">${DOOM.map(d=>fld(d[0],esc(d[1]))).join("")}</dl></div>`:""}
+  ${rel.length?`<h3 class="h3" style="margin-top:30px">Fichas relacionadas</h3><div class="grid">${rel.map(i=>cardC(CH[i])).join("")}</div>`:""}</div></div>`;
+}
+function pFilms(){
+  const f=state.f.p;
+  return crumb("Películas y series")+`<div class="enter"><h1 class="h1" style="font-size:clamp(40px,7vw,76px)">Películas y series</h1><p class="lead" style="margin-top:10px">Del MCU, con las producciones de Sony y Fox necesarias para el contexto. Marca lo visto en cada ficha o en la guía Road to Doomsday.</p></div><div class="bar" style="margin-top:22px"><input type="search" id="pq" placeholder="Buscar título, villano, personaje…" value="${esc(f.q)}" aria-label="Buscar">${sel("ps",[["","Saga (todas)"],["I","Infinito"],["X","Multiverso"],["N","Otros universos"]],f.sg)}${sel("pt",[["","Película o serie"],["f","Películas"],["s","Series"]],f.ty)}${sel("pu",[["","Universo (todos)"],["M","MCU"],["S","Sony / Spider-Man"],["F","Fox"]],f.u)}${sel("pr",[["","Prioridad (todas)"],["1","Imprescindibles"],["2","Muy recomendables"],["3","Complementarias"]],f.tier)}<span class="count" id="cnt"></span></div><div id="res"></div>`;
+}
+function resFilms(){const f=state.f.p,q=norm(f.q);const l=P.filter(p=>(!q||norm(p.t+" "+p.vl+" "+p.sy+" "+p.ch.map(i=>CH[i]?CH[i].a:"").join(" ")).includes(q))&&(!f.sg||p.sg===f.sg)&&(!f.ty||p.ty===f.ty)&&(!f.u||p.u===f.u)&&(!f.tier||String(p.tier)===f.tier)).sort((a,b)=>a.dt<b.dt?-1:1);$("#cnt").textContent=l.length+" títulos";
+  if(!l.length){$("#res").innerHTML=`<div class="empty">Ningún título coincide.</div>`;return}
+  const groups={};l.forEach(p=>{const k=p.sg==="N"?"N":p.sg+p.ph;(groups[k]=groups[k]||[]).push(p)});
+  $("#res").innerHTML=Object.keys(groups).sort().map(k=>`<div class="sec-h" style="margin-top:34px"><h2 class="h2" style="font-size:30px">${k==="N"?"Otros universos (Fox y Sony)":"Fase "+k[1]+" · "+SAGA[k[0]]}</h2></div><div class="grid">${groups[k].map(cardP).join("")}</div>`).join("")}
+function pFilm(id){
+  const p=PR[id];if(!p)return p404();const idx=P.filter(x=>x.sg!=="N").sort((a,b)=>a.dt<b.dt?-1:1),i=idx.findIndex(x=>x.id===id);
+  return crumb(`<a href="#peliculas">Películas y series</a> / ${esc(p.t)}`)+`<div class="sheet enter"><div><div class="art">${artP(p)}</div><p class="note">Cartel tipográfico original; no es el póster oficial.</p></div><div><div class="eyebrow">${SAGA[p.sg]}${p.ph?" · FASE "+p.ph:""} · ${p.ty==="s"?"SERIE":"PELÍCULA"}</div><h1 class="h1" style="font-size:clamp(40px,6.5vw,76px)">${esc(p.t)}</h1><p class="lead">${fdate(p.dt)}</p><div style="display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap"><label class="btn g" style="gap:10px;cursor:pointer"><input class="ck" type="checkbox" data-watch="${p.id}" ${isSeen(p.id)?"checked":""} aria-label="Marcar como visto"> Marcar como visto</label><span class="stamp t-x">${TIERS[p.tier]}</span></div>
+  <dl class="fields">${fld("Resumen",esc(p.sy))}${fld("Villano",esc(p.vl))}${fld("Personajes principales",p.ch.length?`<div class="tags">${p.ch.filter(x=>CH[x]).map(x=>`<a class="tag" href="#c-${x}">${esc(CH[x].a)}</a>`).join("")}</div>`:"")}${fld("Acontecimientos importantes",esc(p.ev))}${fld("Escena postcréditos",esc(p.pc))}${fld("Conexiones",esc(p.cn))}${fld("Consecuencias",esc(p.cq))}${fld("Importancia para Doomsday",esc(p.dm))}${fld("Por qué verla",esc(p.why))}</dl>
+  <div style="display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap">${idx[i-1]?`<a class="chip" href="#f-${idx[i-1].id}">← ${esc(idx[i-1].t)}</a>`:"<span></span>"}${idx[i+1]?`<a class="chip" href="#f-${idx[i+1].id}">${esc(idx[i+1].t)} →</a>`:""}</div></div></div>`;
+}
+function pTimeline(){
+  const m=state.tl,showN=m==="dt"&&state.showN;
+  let items=P.filter(p=>showN||p.sg!=="N").map(p=>({k:"p",o:p,s:m==="cr"?p.cr:p.dt,cl:m==="cr"?p.cl:fdate(p.dt)}));
+  if(m==="cr")EV.forEach(e=>items.push({k:"e",o:e,s:e.cr,cl:e.cl}));
+  items.sort((a,b)=>a.s<b.s?-1:a.s>b.s?1:0);
+  const era=it=>{if(m==="dt")return it.s.slice(0,4);const s=it.s;return s<2011.9?"Orígenes (1942–2011)":s<2016?"Los Vengadores se forman (2012–2015)":s<2018.5?"División y Wakanda (2016–2017)":s<2019?"Infinity War y Endgame (2018–2023)":s<2019.7?"Fuera del tiempo: TVA y multiverso":s<2027.8?"Tras el Blip (2023–2025, orden aproximado)":"Doomsday y Secret Wars"};
+  let out="",last="";items.forEach(it=>{const e=era(it);if(e!==last){out+=`${last?"":""}<div class="tl-era">${e}</div>`;last=e}
+    out+=it.k==="p"?`<a class="tl-it ${isSeen(it.o.id)?"seen":""}" href="#f-${it.o.id}"><time>${esc(it.cl)}</time><div><h4>${esc(it.o.t)}</h4><p>${esc(it.o.sy.split(". ")[0])}.</p><span class="saga">${SAGA[it.o.sg]}${it.o.ph?" · fase "+it.o.ph:""}</span></div></a>`:`<div class="tl-it ev"><time>${esc(it.cl)}</time><div><h4>${esc(it.o.t)}</h4><p>${esc(it.o.x)}</p><span class="saga">Acontecimiento</span></div></div>`});
+  return crumb("Cronología")+`<div class="enter"><h1 class="h1" style="font-size:clamp(40px,7vw,76px)">Cronología del MCU</h1><p class="lead" style="margin-top:10px">Cambia entre el orden interno de la historia y el orden de estreno. Las fechas internas posteriores a Endgame son aproximadas.</p></div><div class="bar" style="margin-top:22px"><div class="chips" role="group" aria-label="Orden"><button class="chip ${m==="cr"?"on":""}" data-tl="cr">Orden cronológico</button><button class="chip ${m==="dt"?"on":""}" data-tl="dt">Orden de estreno</button></div>${m==="dt"?`<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="shn" ${state.showN?"checked":""}> Incluir Fox y Sony</label>`:""}</div><div class="tl">${out}</div>`;
+}
+function pMulti(){
+  const sv1=`<svg viewBox="0 0 640 260" role="img" aria-label="Línea temporal sagrada y ramas"><line x1="30" y1="130" x2="610" y2="130" stroke="#e62429" stroke-width="4"/><text x="30" y="118">Línea Sagrada</text><circle cx="250" cy="130" r="7" fill="#f2b84b"/><text x="206" y="156">Quien Permanece muere</text><path d="M250 130 C320 130 340 50 610 50" fill="none" stroke="#38e08c" stroke-width="3"/><path d="M250 130 C330 130 350 210 610 210" fill="none" stroke="#4aa8ff" stroke-width="3"/><path d="M250 130 C330 130 380 100 610 100" fill="none" stroke="#ff8a1f" stroke-width="3" stroke-dasharray="6 5"/><text x="480" y="40">Rama (variante)</text><text x="480" y="228">Rama (variante)</text><text x="470" y="92" style="font-size:11px">Rama podada por la TVA</text></svg>`;
+  const sv2=`<svg viewBox="0 0 640 240" role="img" aria-label="Incursión entre dos Tierras"><circle cx="240" cy="120" r="80" fill="#4aa8ff22" stroke="#4aa8ff" stroke-width="2"/><circle cx="400" cy="120" r="80" fill="#e6242922" stroke="#e62429" stroke-width="2"/><text x="170" y="124">Tierra A</text><text x="420" y="124">Tierra B</text><text x="276" y="224">Incursión: ambas se destruyen</text></svg>`;
+  const sv3=`<svg viewBox="0 0 640 230" role="img" aria-label="Mapa de Tierras del MCU"><g stroke-width="2" fill="none"><circle cx="110" cy="115" r="60" stroke="#e62429"/><circle cx="260" cy="115" r="50" stroke="#ff8a1f"/><circle cx="400" cy="115" r="50" stroke="#2f6edb"/><circle cx="530" cy="115" r="50" stroke="#f0c030"/></g><text x="64" y="112">Tierra-616/MCU</text><text x="72" y="130">principal</text><text x="228" y="115">Tierra-838</text><text x="228" y="133">Illuminati</text><text x="364" y="115">Tierra-828</text><text x="362" y="133">4 Fantásticos</text><text x="500" y="115">Universos</text><text x="504" y="133">Fox / Sony</text></svg>`;
+  const dg={multi:sv1,lines:sv1,inc:sv2,e616:sv3,e838:sv3};
+  return crumb("Multiverso")+`<div class="enter"><h1 class="h1" style="font-size:clamp(40px,7vw,76px)">El multiverso</h1><p class="lead" style="margin-top:10px">Los conceptos esenciales que Doomsday y Secret Wars dan por sabidos. Si ves un término de cómic sin confirmación en pantalla, se indica.</p></div><div class="chips" style="margin:22px 0">${MV.map(x=>`<button class="chip" data-go="cn-${x.id}">${esc(x.n.replace(/^El |^La /,""))}</button>`).join("")}</div><div style="display:grid;gap:14px">${MV.map(x=>`<div class="box cn" id="cn-${x.id}"><h3 class="h3">${esc(x.n)}</h3><p style="margin:0;color:var(--steel)">${esc(x.x)}</p>${dg[x.id]?`<div class="svgbox" style="margin-top:12px">${dg[x.id]}</div>`:""}</div>`).join("")}</div>`;
+}
+function pTeams(){return crumb("Equipos y organizaciones")+head("Equipos","Equipos y organizaciones","Miembros, historia, objetivos, conflictos y situación actual.")+`<div class="grid" style="margin-top:24px">${T.map(cardT).join("")}</div>`}
+function pTeam(id){const t=TM[id];if(!t)return p404();return crumb(`<a href="#equipos">Equipos</a> / ${esc(t.n)}`)+`<div class="sheet enter"><div><div class="art">${artT(t)}</div></div><div><div class="eyebrow">${esc(t.kind)}</div><h1 class="h1" style="font-size:clamp(40px,6.5vw,76px)">${esc(t.n)}</h1><dl class="fields" style="margin-top:20px">${fld("Historia",esc(t.h))}${fld("Objetivos",esc(t.go))}${fld("Conflictos",esc(t.cf))}${fld("Situación actual",esc(t.st))}${fld("Miembros",t.ms.length?`<div class="tags">${t.ms.filter(x=>CH[x]).map(x=>`<a class="tag" href="#c-${x}">${esc(CH[x].a)}</a>`).join("")}</div>`:"")}</dl></div></div>`}
+function pObjs(){const f=state.f.o,l=O.filter(o=>!f.t||o.t===f.t);const ty=[["","Todos"],["stone","Gemas"],["weapon","Armas"],["armor","Armaduras"],["tech","Tecnología"],["magic","Magia"],["cosmic","Cósmicos"]];
+  return crumb("Objetos")+head("Enciclopedia","Objetos y artefactos","Origen, poderes, propietarios y relevancia.")+`<div class="chips" style="margin:22px 0">${ty.map(([v,n])=>`<button class="chip ${f.t===v?"on":""}" data-ot="${v}">${n}</button>`).join("")}</div><div class="grid">${l.map(cardO).join("")}</div>`}
+function pObj(id){const o=OB[id];if(!o)return p404();return crumb(`<a href="#objetos">Objetos</a> / ${esc(o.n)}`)+`<div class="sheet enter"><div><div class="art">${artO(o)}</div></div><div><div class="eyebrow">${esc(o.t)}</div><h1 class="h1" style="font-size:clamp(40px,6.5vw,76px)">${esc(o.n)}</h1><dl class="fields" style="margin-top:20px">${fld("Origen",esc(o.or))}${fld("Poderes",esc(o.pw))}${fld("Propietarios",esc(o.ow))}${fld("Relevancia",esc(o.rv))}</dl></div></div>`}
+const PAL=["#e62429","#4aa8ff","#38e08c","#f2b84b"],AX=["Fuerza","Velocidad","Resistencia","Inteligencia","Magia","Tecnología","Combate"];
+function pCompare(){
+  const sel2=state.cmp.filter(x=>CH[x]).slice(0,4);state.cmp=sel2;
+  const pick=C.map(c=>{const i=sel2.indexOf(c.id);return `<button class="pk ${i>=0?"on":""}" data-cmp="${c.id}"><i style="background:${i>=0?PAL[i]:"var(--line2)"}"></i>${esc(c.a)}</button>`}).join("");
+  let body=`<div class="empty">Elige al menos dos personajes.</div>`;
+  if(sel2.length>=2){const cs=sel2.map(i=>CH[i]),R=110,cx=150,cy=140;const pt=(v,a)=>{const an=-Math.PI/2+a*2*Math.PI/7,r=R*v/10;return [cx+r*Math.cos(an),cy+r*Math.sin(an)]};
+   const radar=`<svg viewBox="0 0 300 280" role="img" aria-label="Gráfico radar" style="max-width:420px;margin:auto"><g fill="none" stroke="var(--line2)">${[2,4,6,8,10].map(v=>`<polygon points="${AX.map((_,a)=>pt(v,a).join(",")).join(" ")}"/>`).join("")}${AX.map((_,a)=>`<line x1="${cx}" y1="${cy}" x2="${pt(10,a)[0]}" y2="${pt(10,a)[1]}"/>`).join("")}</g>${cs.map((c,i)=>`<polygon points="${c.s.map((v,a)=>pt(v,a).join(",")).join(" ")}" fill="${PAL[i]}" fill-opacity=".18" stroke="${PAL[i]}" stroke-width="2"/>`).join("")}${AX.map((n,a)=>{const p=pt(12.3,a);return `<text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" style="font:500 10px var(--f-m);fill:var(--steel)">${n}</text>`}).join("")}</svg>`;
+   const lead=AX.map((n,a)=>{const m=Math.max(...cs.map(c=>c.s[a])),w=cs.filter(c=>c.s[a]===m);return `<li><b>${n}:</b> ${w.length===cs.length?"empate ("+m+")":w.map(c=>esc(c.a)).join(" y ")+" ("+m+")"}</li>`}).join("");
+   body=`<div class="two"><div class="box">${radar}<div class="legend" style="margin-top:10px">${cs.map((c,i)=>`<span><i style="background:${PAL[i]}"></i>${esc(c.a)}</span>`).join("")}</div></div><div class="box"><h3 class="h3">Quién destaca</h3><ul style="margin:0;padding-left:18px;color:var(--steel)">${lead}</ul><p class="note">Valoración editorial de este archivo. No son cifras oficiales de Marvel.</p></div></div><div class="box" style="margin-top:18px">${AX.map((n,a)=>`<div class="cbar"><span>${n}</span><div>${cs.map((c,i)=>`<i title="${esc(c.a)}: ${c.s[a]}"><b style="--w:${c.s[a]*10}%;--c:${PAL[i]}"></b></i>`).join("")}</div></div>`).join("")}</div><div class="two" style="margin-top:18px">${cs.map((c,i)=>`<div class="box" style="border-top:3px solid ${PAL[i]}"><h3 class="h3"><a href="#c-${c.id}">${esc(c.a)}</a></h3><p style="color:var(--mute);margin:0"><b style="color:var(--steel)">Poderes:</b> ${esc(c.pw)}</p></div>`).join("")}</div>`}
+  return crumb("Comparador")+head("Herramienta","Comparador de poderes","Selecciona de 2 a 4 personajes. Las puntuaciones son valoraciones editoriales, nunca datos oficiales de Marvel.")+`<div class="box" style="margin:22px 0"><div class="pick">${pick}</div></div>${body}`;
+}
+function pTheories(){const f=state.f.th,l=TH.filter(t=>(!f.lb||t.lb===f.lb)&&(!f.tp||t.tp===f.tp));const tps=[...new Set(TH.map(t=>t.tp))];
+  return crumb("Teorías y secretos")+head("Archivo","Teorías, secretos y referencias","Cada elemento está etiquetado: confirmado, teoría o especulación.")+`<div class="bar" style="margin-top:22px"><div class="chips">${[["","Todas"],["c","Confirmado"],["t","Teoría"],["s","Especulación"]].map(([v,n])=>`<button class="chip ${f.lb===v?"on":""}" data-tlb="${v}">${n}</button>`).join("")}</div>${sel("tpf",[["","Tema (todos)"],...tps.map(x=>[x,x])],f.tp)}</div><div class="grid w">${l.map(t=>`<div class="box"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="stamp ${LB[t.lb][1]}">${LB[t.lb][0]}</span><span class="mono" style="font-size:11px;color:var(--dim)">${esc(t.tp)}</span></div><h3 class="h3" style="margin-top:12px">${esc(t.ti)}</h3><p style="color:var(--mute);margin:0">${esc(t.x)}</p></div>`).join("")||`<div class="empty">Sin resultados.</div>`}</div>`}
+function pSW(){return crumb("Secret Wars")+`<div class="enter"><div class="eyebrow" style="color:var(--gold)">CIERRE DE LA SAGA DEL MULTIVERSO</div><h1 class="h1" style="color:var(--gold)">Secret Wars</h1><p class="lead" style="margin-top:10px">Se estrena el 17 de diciembre de 2027. Los hermanos Russo la dirigen, igual que Doomsday.</p></div><div class="two" style="margin-top:26px"><div class="box"><span class="stamp t-c">Confirmado</span><h3 class="h3" style="margin-top:10px">Lo oficial</h3><p style="color:var(--steel);margin:0">Fecha: 17 de diciembre de 2027, un año después de Doomsday. Disney reafirmó esa fecha en noviembre de 2026 tras rumores de retraso.</p></div><div class="box"><span class="stamp t-x">Cómics</span><h3 class="h3" style="margin-top:10px">Origen</h3><p style="color:var(--steel);margin:0">Hay dos cómics homónimos: Secret Wars de 1984 (Jim Shooter) y Secret Wars de 2015 (Jonathan Hickman), en el que Doom crea Battleworld. Nada de esto está confirmado para el cine.</p></div><div class="box"><span class="stamp t-s">Especulación</span><h3 class="h3" style="margin-top:10px">Qué podría ocurrir</h3><p style="color:var(--steel);margin:0">Incursiones, Battleworld o un Doom con poder de dioses son hipótesis de fans. El archivo las etiqueta como tales.</p></div></div><p style="margin-top:22px"><a class="btn" href="#teorias">Ver teorías de Secret Wars</a></p>`}
+function pRoad(){
+  const cast=C.filter(c=>c.dm==="c");
+  const wl=t=>P.filter(p=>p.tier===t&&p.sg!=="N"&&p.id!=="doomsday"&&p.id!=="secretwars").sort((a,b)=>a.dt<b.dt?-1:1);
+  const row=p=>`<div class="row ${isSeen(p.id)?"seen":""}" data-seen="${p.id}"><input class="ck" type="checkbox" data-watch="${p.id}" ${isSeen(p.id)?"checked":""} aria-label="Visto: ${esc(p.t)}"><div><h4><a href="#f-${p.id}">${esc(p.t)}</a></h4><p>${esc(p.why)}</p></div><span class="mono" style="font-size:11px;color:var(--dim)">${p.dt.slice(0,4)}</span></div>`;
+  return crumb("Road to Doomsday")+`<div class="enter"><div class="eyebrow" style="color:var(--doom)">LA GUÍA MÁS IMPORTANTE</div><h1 class="h1" style="color:var(--doom)">Road to Doomsday</h1><p class="lead" style="margin-top:10px">Todo lo oficial, las conexiones y qué ver antes del 18 de diciembre de 2026.</p></div>
+  <div class="sec"><h2 class="h2">Lo que sabemos oficialmente</h2><div class="two"><div class="box doom"><ul style="margin:0;padding-left:18px;color:var(--steel)"><li>Estreno: 18 de diciembre de 2026.</li><li>Dirigen Anthony y Joe Russo.</li><li>Robert Downey Jr. interpreta a Victor von Doom.</li><li>Primer tráiler: 20 de julio de 2026; presentado antes en CinemaCon.</li><li>Se proyecta en formato Infinity Vision.</li><li>Coincide con Dune: Parte 3.</li><li>Sinopsis: héroes de tres universos se enfrentan a una amenaza existencial.</li></ul></div><div class="box"><h3 class="h3">Qué no se sabe</h3><p style="color:var(--mute);margin:0">La trama completa. Cómo regresa Steve Rogers. Qué papel juegan Sentry, Doctor Strange o Wanda, que no figuran en el reparto confirmado.</p></div></div></div>
+  <div class="sec"><h2 class="h2">Reparto confirmado con ficha</h2><div class="scroll box"><table class="t"><thead><tr><th>Actor</th><th>Personaje</th><th>Procedencia</th></tr></thead><tbody>${cast.map(c=>`<tr><td>${esc(c.actor)}</td><td><a href="#c-${c.id}">${esc(c.a)}</a></td><td>${esc(c.u)}</td></tr>`).join("")}</tbody></table></div><p class="note">Marvel anunció más nombres que no tienen ficha aún (por ejemplo, Danny Ramirez como Joaquín Torres / Falcon).</p></div>
+  <div class="sec"><h2 class="h2">Equipos implicados</h2><div class="grid">${["avengers","tboltsteam","ff","xmen"].map(i=>cardT(TM[i])).join("")}</div></div>
+  <div class="sec"><h2 class="h2">Conexiones y estado del universo</h2><div class="two"><div class="box"><h3 class="h3">Los Vengadores</h3><p style="color:var(--mute);margin:0">Tras Endgame no hay una formación única; los Nuevos Vengadores se presentan al final de Thunderbolts*.</p></div><div class="box"><h3 class="h3">El multiverso</h3><p style="color:var(--mute);margin:0">Loki sostiene el multiverso tras la T2 y el cruce Fox–MCU ya ocurrió en Deadpool y Lobezno. Ver <a href="#multiverso" style="border-bottom:1px solid var(--red)">Multiverso</a>.</p></div><div class="box"><h3 class="h3">Doom y los 4 Fantásticos</h3><p style="color:var(--mute);margin:0">Doom aparece en la postcréditos de Los 4 Fantásticos: Primeros pasos, y su rivalidad con Reed viene de los cómics.</p></div><div class="box"><h3 class="h3">Hacia Secret Wars</h3><p style="color:var(--mute);margin:0">Doomsday precede a Secret Wars en un año. Ver <a href="#secretwars" style="border-bottom:1px solid var(--red)">Secret Wars</a>.</p></div></div></div>
+  <div class="sec"><div class="sec-h"><h2 class="h2">Qué ver antes</h2><div style="min-width:min(300px,100%)"><div class="prog"><b id="rp" style="--w:0%"></b></div><div class="mono" style="font-size:12px;color:var(--mute);margin-top:6px" id="rpt"></div></div></div>
+  ${[1,2,3].map(t=>`<h3 class="h3" style="margin:24px 0 10px;color:${t===1?"var(--doom)":"var(--steel)"}">${t}. ${TIERS[t]}s</h3>${wl(t).map(row).join("")}`).join("")}</div>`;
+}
+function pSources(){return crumb("Fuentes")+head("Criterios","Fuentes y criterios","Cómo se construyó este archivo.")+`<div class="box" style="margin-top:22px"><p>Estado a 26 de noviembre de 2026. Las ilustraciones son composiciones tipográficas originales. Las fichas secundarias son más breves que las principales y se ampliarán en versiones futuras.</p><ul style="padding-left:18px;color:var(--steel)">${[["Marvel.com · teasers de Avengers: Doomsday","https://www.marvel.com/articles/movies/avengers-doomsday-teaser-trailer"],["The Rolling Stone · tráiler","https://www.rollingstone.com/tv-movies/tv-movie-news/avengers-doomsday-trailer-thor-steve-rogers-1235595915/"],["TechRadar · guía de Doomsday","https://www.techradar.com/streaming/entertainment/marvels-avengers-doomsday-hub"],["Space.com · guía de Doomsday","https://www.space.com/entertainment/space-movies-shows/everything-we-know-about-avengers-doomsday"],["GamesRadar · Secret Wars mantiene su fecha","https://www.gamesradar.com/entertainment/marvel-movies/after-rumors-of-a-delay-disney-confirms-avengers-secret-wars-release-date/"],["Variety · retrasos de Doomsday y Secret Wars","https://au.variety.com/?p=22910"]].map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--red)">${n}</a></li>`).join("")}</ul></div>`}
+function p404(){return `<div class="empty">Esa ficha no existe todavía en el archivo. <a href="#home" style="border-bottom:1px solid var(--red)">Volver al inicio</a></div>`}
+function pSearch(){const q=state.q;const r=search(q,60);return crumb("Búsqueda")+head("Búsqueda",`«${esc(q)}»`,r.length+" resultados")+`<div style="margin-top:22px">${r.map(searchRow).join("")||`<div class="empty">Sin resultados.</div>`}</div>`}
+/* ===== BUSCADOR ===== */
+const IDX=[...C.map(c=>({ty:"Personaje",h:"#c-"+c.id,t:c.a,s:c.n+" · "+c.u,k:norm([c.a,c.n,c.u,c.st,c.pw,c.o].join(" ")),w:3})),...P.map(p=>({ty:p.ty==="s"?"Serie":"Película",h:"#f-"+p.id,t:p.t,s:fdate(p.dt),k:norm([p.t,p.vl,p.sy,p.ev,p.cn].join(" ")),w:2})),...T.map(t=>({ty:t.kind,h:"#t-"+t.id,t:t.n,s:t.kind,k:norm([t.n,t.h,t.st].join(" ")),w:2})),...O.map(o=>({ty:"Objeto",h:"#o-"+o.id,t:o.n,s:o.t,k:norm([o.n,o.or,o.pw,o.ow].join(" ")),w:2})),...MV.map(m=>({ty:"Multiverso",h:"#multiverso",t:m.n,s:"Concepto",k:norm(m.n+" "+m.x),w:1})),...TH.map(t=>({ty:"Teoría",h:"#teorias",t:t.ti,s:LB[t.lb][0],k:norm(t.ti+" "+t.x),w:1})),...EV.map(e=>({ty:"Acontecimiento",h:"#timeline",t:e.t,s:e.cl,k:norm(e.t+" "+e.x),w:1}))];
+function search(q,n){const ts=norm(q).split(/\s+/).filter(Boolean);if(!ts.length)return[];return IDX.map(i=>{let s=0;const tt=norm(i.t);for(const t of ts){if(tt===t)s+=20;else if(tt.startsWith(t))s+=12;else if(tt.includes(t))s+=8;else if(i.k.includes(t))s+=2;else return null}return{...i,sc:s*i.w}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,n)}
+const searchRow=r=>`<a class="row" style="grid-template-columns:90px minmax(0,1fr)" href="${r.h}"><span class="stamp t-x" style="font-size:10px">${esc(r.ty)}</span><div><h4>${esc(r.t)}</h4><p>${esc(r.s)}</p></div></a>`;
+/* ===== ROUTER + TRANSICIONES ===== */
+const NAV=[["personajes","Personajes"],["villanos","Villanos"],["peliculas","Películas"],["timeline","Cronología"],["multiverso","Multiverso"],["equipos","Equipos"],["objetos","Objetos"],["comparador","Comparador"],["teorias","Teorías"],["secretwars","Secret Wars"],["c-doom","Doctor Doom","hot"],["road","Road to Doomsday","hot"]];
+$("#nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-r="${n[0]}" class="${n[2]||""}">${n[1]}</a>`).join("");
+function parse(){const h=(location.hash||"#home").slice(1)||"home";const m=h.match(/^([a-z]+)-(.+)$/);return m&&["c","f","t","o"].includes(m[1])?{k:m[1],id:m[2],h}:{k:h,h}}
+function fxFor(r){const m={home:"portal",personajes:"hud",villanos:"doom",peliculas:"web",timeline:"portal",multiverso:"multiverse",equipos:"lightning",objetos:"cosmic",comparador:"hud",teorias:"loki",secretwars:"gold",road:"hud",buscar:"hud",fuentes:"hud"};
+  if(r.k==="c")return CH[r.id]?CH[r.id].fx:"hud";if(r.k==="t")return TM[r.id]?TM[r.id].fx:"hud";if(r.k==="f")return"web";if(r.k==="o")return"cosmic";return m[r.k]||"hud"}
+function route(r){
+  switch(r.k){case"home":return pHome();case"personajes":return pChars(false);case"villanos":return pChars(true);case"c":return pChar(r.id);case"peliculas":return pFilms();case"f":return pFilm(r.id);case"timeline":return pTimeline();case"multiverso":return pMulti();case"equipos":return pTeams();case"t":return pTeam(r.id);case"objetos":return pObjs();case"o":return pObj(r.id);case"comparador":return pCompare();case"teorias":return pTheories();case"secretwars":return pSW();case"road":return pRoad();case"buscar":return pSearch();case"fuentes":return pSources();default:return p404()}}
+let cur=null,first=true;
+function draw(r){
+  const v=$("#view");v.innerHTML=`<div class="enter">${route(r)}</div>`;v.firstElementChild.classList.remove("enter");
+  $$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r.h||(r.k==="c"&&a.dataset.r==="c-doom"&&r.id==="doom")));
+  const ttl=r.k==="c"&&CH[r.id]?CH[r.id].a:r.k==="f"&&PR[r.id]?PR[r.id].t:r.k==="t"&&TM[r.id]?TM[r.id].n:r.k==="o"&&OB[r.id]?OB[r.id].n:(NAV.find(n=>n[0]===r.k)||[0,"Inicio"])[1];
+  document.title=(r.k==="home"?"Marvel Archive":ttl+" · Marvel Archive");
+  if(r.k==="personajes"||r.k==="villanos")resChars(r.k==="villanos");if(r.k==="peliculas")resFilms();
+  if(r.k==="home"){hero();tick()}
+  progress();window.scrollTo(0,0);
+}
+function go(){const r=parse();if(cur&&cur.h===r.h){return}const prev=cur;cur=r;
+  if(first||state.calm||!prev){first=false;draw(r);return}
+  FX.run(fxFor(r),()=>draw(r))}
+window.addEventListener("hashchange",go);
+/* ===== EFECTOS ===== */
+const FX=(()=>{const cv=$("#fx"),g=cv.getContext("2d");let raf=0,W=0,H=0,start=0,mid=false,cb=null,kind="",dur=760,seed=1,sparks=[];
+  function size(){const s=Math.min(devicePixelRatio||1,1.5)*(innerWidth<700?.6:1);W=cv.width=Math.floor(innerWidth*s);H=cv.height=Math.floor(innerHeight*s)}
+  const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  function cover(t){return t<.45?E(t/.45):E(1-(t-.45)/.55)}
+  const draw={
+   portal:(c,t)=>{const cx=W/2,cy=H/2,R=c*Math.hypot(W,H)*.6;g.fillStyle=`rgba(5,6,9,${c*.92})`;g.fillRect(0,0,W,H);for(let i=0;i<4;i++){g.strokeStyle=`rgba(255,${120+i*25},30,${.9-i*.15})`;g.lineWidth=(6-i)*(W/900+.6);g.setLineDash([14+i*10,8]);g.lineDashOffset=-t*900*(i%2?-1:1);g.beginPath();g.arc(cx,cy,R*(1-i*.09),0,7);g.stroke()}g.setLineDash([]);for(let i=0;i<40;i++){const a=rnd()*6.28,r=R*(.9+rnd()*.15);g.fillStyle="#ffb347";g.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3,3)}},
+   hud:(c,t)=>{g.fillStyle=`rgba(5,8,12,${c*.94})`;g.fillRect(0,0,W,H);g.strokeStyle=`rgba(80,200,255,${c*.5})`;g.lineWidth=1;for(let x=0;x<W;x+=W/16){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=H/9){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}const y=t*H;g.fillStyle=`rgba(230,36,41,${c})`;g.fillRect(0,y,W,3);g.fillStyle=`rgba(80,200,255,${c*.18})`;g.fillRect(0,y-60,W,60);const m=40;g.strokeStyle=`rgba(230,36,41,${c})`;g.lineWidth=3;[[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(([x,yy,a,b])=>{g.beginPath();g.moveTo(x+a*60,yy);g.lineTo(x,yy);g.lineTo(x,yy+b*60);g.stroke()});g.fillStyle=`rgba(255,255,255,${c})`;g.font=`${Math.max(12,W/60)}px monospace`;g.fillText("ESCANEANDO ARCHIVO… "+Math.floor(t*100)+"%",m+10,m+Math.max(12,W/60)+14)},
+   lightning:(c,t)=>{g.fillStyle=`rgba(4,8,20,${c*.92})`;g.fillRect(0,0,W,H);if(c>.15){for(let b=0;b<3;b++){let x=rnd()*W,y=0;g.strokeStyle=`rgba(${160+b*30},210,255,${c})`;g.lineWidth=3-b*.6+W/1200;g.shadowColor="#4aa8ff";g.shadowBlur=20;g.beginPath();g.moveTo(x,y);while(y<H*(.5+c*.5)){x+=(rnd()-.5)*W*.12;y+=H*.06;g.lineTo(x,y)}g.stroke()}g.shadowBlur=0}if(c>.85){g.fillStyle=`rgba(200,230,255,${(c-.85)*3})`;g.fillRect(0,0,W,H)}},
+   doom:(c,t)=>{g.fillStyle=`rgba(3,10,6,${c*.95})`;g.fillRect(0,0,W,H);for(let i=0;i<14;i++){const x=((i*.137+t*.3)%1)*W,y=H*(1.1-c*1.2)+((i*.31)%1)*H*.5,r=W*(.12+(i%4)*.05);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(56,224,140,${.28*c})`);gr.addColorStop(1,"rgba(56,224,140,0)");g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}g.fillStyle=`rgba(190,200,210,${c*.8})`;for(let i=0;i<30;i++){const x=rnd()*W,y=rnd()*H;g.save();g.translate(x,y);g.rotate(rnd()*6);g.fillRect(0,0,4+rnd()*10,2);g.restore()}},
+   web:(c,t)=>{g.fillStyle=`rgba(8,6,10,${c*.93})`;g.fillRect(0,0,W,H);const cx=W/2,cy=H/2,R=c*Math.hypot(W,H)*.6;g.strokeStyle=`rgba(255,255,255,${.85*c})`;g.lineWidth=1.5;for(let i=0;i<16;i++){const a=i*Math.PI/8;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.stroke()}for(let k=1;k<9;k++){const r=R*k/9;g.beginPath();for(let i=0;i<=16;i++){const a=i*Math.PI/8,rr=r*(i%2?.93:1);const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.fillStyle=`rgba(230,36,41,${c*.25})`;g.fillRect(0,0,W,H)},
+   loki:(c,t)=>{g.fillStyle=`rgba(4,12,8,${c*.9})`;g.fillRect(0,0,W,H);for(let i=0;i<24;i++){const y=rnd()*H,h=H*(.01+rnd()*.06),o=(rnd()-.5)*W*.4*c;g.fillStyle=`rgba(56,${150+rnd()*90|0},100,${.35*c})`;g.fillRect(o,y,W,h);g.fillStyle=`rgba(242,184,75,${.2*c})`;g.fillRect(-o,y+h,W,2)}},
+   cosmic:(c,t)=>{g.fillStyle=`rgba(8,4,16,${c*.93})`;g.fillRect(0,0,W,H);const cols=["#4aa8ff","#f2b84b","#e62429","#8a50d0","#38e08c","#ff8a1f"];for(let i=0;i<90;i++){const a=i*.35+t*6,r=(i/90)*Math.hypot(W,H)*.5*c;g.fillStyle=cols[i%6];g.globalAlpha=c*.9;g.fillRect(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r,4,4)}g.globalAlpha=1},
+   multiverse:(c,t)=>{const n=10,w=W/n;const cols=["#1b0f2e","#0f2433","#2b0f12","#0f2b1c"];for(let i=0;i<n;i++){const off=(i%2?1:-1)*(1-c)*H*-1*(i%3+1)*.3;g.fillStyle=cols[i%4];g.globalAlpha=.4+c*.6;g.fillRect(i*w,off*(1-c)+H*(1-c)*(i%2?1:-1),w+1,H);g.fillStyle=`rgba(255,255,255,${.1*c})`;g.fillRect(i*w,0,2,H)}g.globalAlpha=1;g.fillStyle=`rgba(5,5,10,${c*.6})`;g.fillRect(0,0,W,H)},
+   gold:(c,t)=>{g.fillStyle=`rgba(14,10,2,${c*.93})`;g.fillRect(0,0,W,H);const cx=W/2,cy=H/2;for(let i=0;i<22;i++){const a=i*Math.PI/11+t;g.fillStyle=`rgba(242,184,75,${.35*c})`;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,Math.hypot(W,H)*c,a,a+.08);g.closePath();g.fill()}const gr=g.createRadialGradient(cx,cy,0,cx,cy,H*.5*c+1);gr.addColorStop(0,`rgba(255,240,180,${.9*c})`);gr.addColorStop(1,"rgba(242,184,75,0)");g.fillStyle=gr;g.fillRect(0,0,W,H)}};
+  function frame(now){const t=Math.min(1,(now-start)/dur),c=cover(t);g.clearRect(0,0,W,H);seed=Math.floor(now/60)+7;(draw[kind]||draw.hud)(c,t);if(t>=.45&&!mid){mid=true;cb&&cb()}
+    if(t<1)raf=requestAnimationFrame(frame);else{g.clearRect(0,0,W,H);raf=0}}
+  return{run(k,fn){if(raf){cancelAnimationFrame(raf);if(!mid&&cb)cb()}kind=k;cb=fn;mid=false;dur=innerWidth<700?560:760;size();start=performance.now();SND.play(k);raf=requestAnimationFrame(frame)}}})();
+/* ===== SONIDO ===== */
+const SND=(()=>{let ctx=null;const map={portal:"portal",loki:"portal",multiverse:"portal",lightning:"elec",doom:"elec",hud:"tech",web:"tech",cosmic:"cosmic",gold:"cosmic"};
+  function C_(){if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==="suspended")ctx.resume();return ctx}
+  function env(a,t,v,d){const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(a.destination);return g}
+  return{play(k){if(!state.snd)return;try{const a=C_();if(!a)return;const t=a.currentTime,s=map[k]||"tech";
+    if(s==="portal"){const o=a.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(900,t+.6);o.connect(env(a,t,.06,.7));o.start(t);o.stop(t+.72)}
+    else if(s==="elec"){const b=a.createBuffer(1,a.sampleRate*.4,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const n=a.createBufferSource();n.buffer=b;const f=a.createBiquadFilter();f.type="highpass";f.frequency.value=1500;n.connect(f);f.connect(env(a,t,.1,.4));n.start(t)}
+    else if(s==="tech"){[880,1320].forEach((fq,i)=>{const o=a.createOscillator();o.type="square";o.frequency.value=fq;o.connect(env(a,t+i*.09,.03,.12));o.start(t+i*.09);o.stop(t+i*.09+.14)})}
+    else{[70,140].forEach(fq=>{const o=a.createOscillator();o.type="sine";o.frequency.setValueAtTime(fq,t);o.frequency.exponentialRampToValueAtTime(fq*2,t+.7);o.connect(env(a,t,.08,.8));o.start(t);o.stop(t+.85)})}}catch(e){}}}})();
+/* ===== HERO, CUENTA ATRÁS, PROGRESO ===== */
+let heroRaf=0;
+function hero(){const cv=$("#hc");if(!cv||state.calm)return;const g=cv.getContext("2d");let w,h;const rs=()=>{w=cv.width=cv.clientWidth;h=cv.height=cv.clientHeight};rs();const ps=[...Array(innerWidth<700?24:50)].map(()=>({x:Math.random()*w,y:Math.random()*h,v:.2+Math.random()*.6,r:Math.random()*1.8+.4,c:Math.random()<.3?"230,36,41":"200,206,216"}));
+  cancelAnimationFrame(heroRaf);(function f(){if(!document.body.contains(cv))return;if(!document.hidden){g.clearRect(0,0,w,h);ps.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}g.fillStyle=`rgba(${p.c},.55)`;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()})}heroRaf=requestAnimationFrame(f)})()}
+const TARGET=new Date(2026,11,18,0,0,0).getTime();let cdT=0;
+function tick(){clearInterval(cdT);const el=$("#cd");if(!el)return;const f=()=>{const e=$("#cd");if(!e){clearInterval(cdT);return}let d=TARGET-Date.now();if(d<=0){e.innerHTML=`<div><b>YA</b><small>en cines</small></div>`;return}const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);e.innerHTML=[[D,"días"],[H,"horas"],[M,"min"],[S,"seg"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("")};f();cdT=setInterval(f,1000)}
+function progress(){const list=P.filter(p=>p.tier<3&&p.sg!=="N"&&p.id!=="doomsday"&&p.id!=="secretwars"),n=list.filter(p=>state.seen[p.id]).length,pc=Math.round(n/list.length*100);
+  [["#rp","#rpt"],["#hp","#hpt"]].forEach(([b,t])=>{const e=$(b);if(e){e.style.setProperty("--w",pc+"%");$(t).textContent=n+" de "+list.length+" vistos · "+pc+"%"}})}
+/* ===== EVENTOS ===== */
+document.addEventListener("click",e=>{
+  const w=e.target.closest("[data-watch]");if(w){const id=w.dataset.watch;if(w.checked)state.seen[id]=1;else delete state.seen[id];store.set("seen",state.seen);$$(`[data-seen="${id}"]`).forEach(x=>x.classList.toggle("seen",w.checked));$$(`input[data-watch="${id}"]`).forEach(x=>x.checked=w.checked);progress();return}
+  const c=e.target.closest("[data-cmp]");if(c){const id=c.dataset.cmp,i=state.cmp.indexOf(id);if(i>=0)state.cmp.splice(i,1);else{if(state.cmp.length>=4)state.cmp.shift();state.cmp.push(id)}store.set("cmp",state.cmp);$("#view").innerHTML=pCompare();return}
+  const tl=e.target.closest("[data-tl]");if(tl){state.tl=tl.dataset.tl;$("#view").innerHTML=pTimeline();return}
+  const ot=e.target.closest("[data-ot]");if(ot){state.f.o.t=ot.dataset.ot;$("#view").innerHTML=pObjs();return}
+  const tb=e.target.closest("[data-tlb]");if(tb){state.f.th.lb=tb.dataset.tlb;$("#view").innerHTML=pTheories();return}
+  const gt=e.target.closest("[data-go]");if(gt){const t=document.getElementById(gt.dataset.go);t&&t.scrollIntoView({behavior:state.calm?"auto":"smooth",block:"start"});return}
+  if(!e.target.closest(".sbox"))$("#drop").hidden=true;
+  if(!e.target.closest("#set")&&!e.target.closest("#setb")){$("#set").hidden=true;$("#setb").setAttribute("aria-expanded","false")}
+});
+document.addEventListener("change",e=>{const t=e.target,id=t.id;const r=parse();
+  if(id==="ft"){state.f.c.team=t.value;resChars(r.k==="villanos")}else if(id==="fu"){state.f.c.uni=t.value;resChars(r.k==="villanos")}else if(id==="fd"){state.f.c.dm=t.value;resChars(r.k==="villanos")}
+  else if(id==="ps"){state.f.p.sg=t.value;resFilms()}else if(id==="pt"){state.f.p.ty=t.value;resFilms()}else if(id==="pu"){state.f.p.u=t.value;resFilms()}else if(id==="pr"){state.f.p.tier=t.value;resFilms()}
+  else if(id==="tpf"){state.f.th.tp=t.value;$("#view").innerHTML=pTheories()}else if(id==="shn"){state.showN=t.checked;$("#view").innerHTML=pTimeline()}
+  else if(id==="snd"){state.snd=t.checked;store.set("snd",t.checked);if(t.checked)SND.play("tech")}
+  else if(id==="calm"){state.calm=t.checked||mq.matches;store.set("calm",t.checked);document.body.classList.toggle("calm",state.calm)}});
+document.addEventListener("input",e=>{const r=parse();if(e.target.id==="fq"){state.f.c.q=e.target.value;resChars(r.k==="villanos")}else if(e.target.id==="pq"){state.f.p.q=e.target.value;resFilms()}});
+$("#setb").addEventListener("click",()=>{const s=$("#set");s.hidden=!s.hidden;$("#setb").setAttribute("aria-expanded",String(!s.hidden))});
+$("#clr").addEventListener("click",()=>{state.seen={};store.set("seen",{});$$("[data-seen]").forEach(x=>x.classList.remove("seen"));$$("input[data-watch]").forEach(x=>x.checked=false);progress()});
+const q=$("#q"),drop=$("#drop");let ds=-1;
+q.addEventListener("input",()=>{const r=search(q.value,7);ds=-1;if(!q.value.trim()){drop.hidden=true;return}drop.hidden=false;drop.innerHTML=r.length?r.map(x=>`<a href="${x.h}"><span class="stamp t-x" style="font-size:9px;flex:none">${esc(x.ty)}</span><span>${esc(x.t)}<small>${esc(x.s)}</small></span></a>`).join("")+`<a href="#buscar" data-all="1"><b style="color:var(--red2)">Ver todos los resultados →</b></a>`:`<a href="#buscar" data-all="1">Sin resultados rápidos. Ver búsqueda completa</a>`});
+drop.addEventListener("click",e=>{const a=e.target.closest("a");if(a){state.q=q.value;if(a.dataset.all&&location.hash==="#buscar"){draw(parse())}drop.hidden=true;if(!a.dataset.all)q.value=""}});
+q.addEventListener("keydown",e=>{const l=$$("a",drop);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();ds=(ds+(e.key==="ArrowDown"?1:-1)+l.length)%l.length;l.forEach((a,i)=>a.classList.toggle("sel",i===ds))}
+  else if(e.key==="Enter"){e.preventDefault();state.q=q.value;if(ds>=0&&l[ds]){location.hash=l[ds].getAttribute("href").slice(1);q.value=""}else{if(location.hash==="#buscar"){cur=null}location.hash="buscar"}drop.hidden=true}else if(e.key==="Escape"){drop.hidden=true;q.blur()}});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}});
+const up=$("#up");addEventListener("scroll",()=>up.classList.toggle("show",scrollY>600),{passive:true});up.addEventListener("click",()=>scrollTo({top:0,behavior:state.calm?"auto":"smooth"}));
+document.addEventListener("pointermove",e=>{if(state.calm||e.pointerType!=="mouse")return;const c=e.target.closest(".tilt");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");c.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5))*8+"deg")});
+document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".tilt");if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+$("#snd").checked=state.snd;$("#calm").checked=store.get("calm",false);document.body.classList.toggle("calm",state.calm);
+const boot=$("#boot");const hideBoot=()=>boot.classList.add("out");boot.addEventListener("click",hideBoot);setTimeout(hideBoot,state.calm?250:1250);setTimeout(()=>boot.remove(),2000);
+go();
+</script>
+
+</body></html>
